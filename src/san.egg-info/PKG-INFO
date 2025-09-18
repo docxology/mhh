@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: san
+Version: 0.1.0
+Summary: Synthesis of Agent and Niche - Creative speculative writing project
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: Markdown==3.4.1
+Requires-Dist: WeasyPrint>=66.0
+Requires-Dist: Pygments==2.15.1

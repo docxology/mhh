@@ -1,0 +1,15 @@
+[project]
+name = "san"
+version = "0.1.0"
+description = "Synthesis of Agent and Niche - Creative speculative writing project"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "Markdown==3.4.1",
+    "WeasyPrint>=66.0",
+    "Pygments==2.15.1",
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
