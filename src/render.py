@@ -82,7 +82,7 @@ class SANRenderer:
 
             if san_content:
                 # Process SAN content as markdown and clean it up
-                san_html = self.process_content_for_pdf(san_content)
+                san_html = self.process_content_for_pdf(san_content, is_san_content=True)
                 html_parts.append(san_html)
 
             html_parts.append('</td>')  # End SAN column
@@ -93,7 +93,7 @@ class SANRenderer:
 
             if mhh_content:
                 # Process MHH content as markdown and clean it up
-                mhh_html = self.process_content_for_pdf(mhh_content)
+                mhh_html = self.process_content_for_pdf(mhh_content, is_san_content=False)
                 html_parts.append(mhh_html)
 
             html_parts.append('</td>')  # End MHH column
@@ -102,13 +102,27 @@ class SANRenderer:
 
         return '\n'.join(html_parts)
 
-    def process_content_for_pdf(self, content: str) -> str:
+    def process_content_for_pdf(self, content: str, is_san_content: bool = False) -> str:
         """Process markdown content for PDF rendering."""
         # Clean up markdown headers that would show as literal # symbols
         lines = content.split('\n')
         cleaned_lines = []
 
-        for line in lines:
+        # Define key Blake quotes to highlight in MHH content
+        key_quotes = [
+            "Without contraries is no progression. Attraction and repulsion, reason and energy, love and hate, are necessary to human existence.",
+            "Energy is the only life, and is from the Body; and Reason is the bound or outward circumference of Energy.",
+            "How do you know but every bird that cuts the airy way Is an immense world of delight, closed by your senses five?",
+            "Enough! or Too much.",
+            "All poets believe that it does, and in ages of imagination this firm persuasion removed mountains; but many are not capable of a firm persuasion of anything.",
+            "In the fifth chamber were unnamed forms, which cast the metals into the expanse.",
+            "But when he has done this, let him not say that he knows better than his master, for he only holds a candle in sunshine.",
+            "The worship of God is, honouring His gifts in other men each according to his genius, and loving the greatest men best.",
+            "The fire, the fire is falling!",
+            "For everything that lives is holy."
+        ]
+
+        for i, line in enumerate(lines):
             # Remove markdown headers (#) and convert to clean text
             if line.startswith('# '):
                 line = f'<strong>{line[2:].strip()}</strong>'
@@ -130,6 +144,13 @@ class SANRenderer:
                 line = f'<em>{line[1:-1]}</em>'
             elif line.startswith('__') and line.endswith('__'):
                 line = f'<strong>{line[2:-2]}</strong>'
+            else:
+                # Check if this line contains a key Blake quote and highlight it
+                clean_line = line.strip()
+                for quote in key_quotes:
+                    if quote in clean_line:
+                        line = f'<span class="blake-quote">{line}</span>'
+                        break
 
             if line and line != '</p><p>':
                 cleaned_lines.append(line)
@@ -296,6 +317,16 @@ class SANRenderer:
 
                 .mhh-column em {{
                     color: #8e44ad;
+                }}
+
+                /* Connection styling for Blake quotes */
+                .mhh-column .blake-quote {{
+                    border-left: 3px solid #e74c3c;
+                    padding-left: 1em;
+                    background-color: #fdf2f2;
+                    font-weight: bold;
+                    margin: 1em 0;
+                    font-style: italic;
                 }}
 
                 /* Page layout */

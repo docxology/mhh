@@ -1,9 +1,9 @@
 # Chorus: Everything that Lives is Holy
 
-## Life's Angelic Holiness
+## Raven Dawn and Sacred Liberation
 
 ### Rejection of Religious Lechery
-False holiness that binds rather than frees through exclusion's chains.
+Let the Priests of the Raven of Dawn, no longer in deadly black, with hoarse note curse the Sons of Joy—false holiness that binds rather than frees through exclusion's chains.
 
 ### True Holiness
 Everything that lives is holy—recognition of inherent sacredness in all existence.
@@ -12,17 +12,17 @@ Everything that lives is holy—recognition of inherent sacredness in all existe
 Recursive foresight unveiling holiness in living systems' eternal dance.
 
 ### Angelic Ecological Holiness
-False holiness binds through exclusion; true holiness reveals sacredness in every living process—the bacterium not merely decomposing but participating in transformation's holy cycle, each molecular bond fracture sacrament of renewal. Spider weaving web not trap creation but sacred anticipation geometry, each strand prayer to survival's mathematical gospel.
+False holiness excludes and binds; true holiness recognizes the sacred in every living process—the bacterium participates in the sacred cycle of transformation, each molecular change a sacrament of renewal. The spider weaves not just a trap but sacred geometry of anticipation, each strand a prayer to survival's mathematical principles.
 
-Forest understory manifests holiness: mycelial networks not mere tree connectors but sacred exchange communities. Mother tree sharing resources not charity but interdependence's holy economy participation, each nutrient transfer ritual maintaining ecological sanctity.
+The forest understory reveals holiness: fungal networks serve as sacred communities of exchange rather than mere connections. Mature trees sharing resources participate in the holy economy of interdependence, each nutrient transfer maintaining ecological balance.
 
-Human holiness emerges from recognition not separation—scientist approaching quantum realm not conqueror but sacred uncertainty participant. Particle behavior equations not demystifying but revealing mathematical elegance's holiness, each proof contemplative act deepening wonder's abyss.
+Human holiness emerges from recognizing connection rather than separation—the scientist approaches quantum reality not as conqueror but as participant in sacred uncertainty. Mathematical equations reveal the holiness of fundamental patterns, each proof deepening our sense of wonder.
 
-Cellular biology unveils principle: mitochondria powering eukaryotic life not mere energy providers but ancient prokaryotes' sacred merger embodiment, membranes holy boundaries maintaining autonomy-communion's generative tension. Each ATP synthesis not fuel but sacrament—life's holy persistence currency. Intelligence analysts recognize similar endosymbiotic wisdom: information flows creating nested intelligences, each level both autonomous and interdependent in 4D knowledge ecosystems.
+Cellular biology demonstrates this principle: mitochondria represent the sacred merger of ancient prokaryotes, their membranes maintaining the generative tension between autonomy and connection. Each energy synthesis becomes a sacrament of life's persistence.
 
-Living systems' holiness reveals as sacredness perception in process not product—chemotaxis dance not mere nutrient location but holy attraction-response rhythm participation. Every living thing holy through existence maintenance against entropy's pull sacred work participation.
+Living systems reveal holiness in process rather than product—the chemotactic dance participates in the sacred rhythm of attraction and response. Every living thing is holy through its work of maintaining existence against entropy's pull.
 
-Ecological holiness demands perception not belief—ability to see slime mold's adaptive patterning containing galactic formation's same sacred intelligence, ant colony's distributed decision-making mirroring neural networks' holy wisdom. Everything living holy through adaptive persistence's great work participation.
+Ecological holiness requires perception rather than mere belief—the ability to recognize slime mold patterning as containing the same intelligence that shapes galaxies, ant colonies' decision-making mirroring neural wisdom. Everything that lives is holy through participation in the great work of adaptive persistence.
 
 ---
 
