@@ -1,5 +1,6 @@
-## THE VOICE OF THE DEVIL
-All Bibles or sacred codes have been the cause of the following errors:—
+# The Voice of the Devil: Free Energy's Infernal Liturgy
+## Sacred Codes and Dynamic Equilibrium
+All sacred codes unfold as emergent manifolds, each belief minimizing surprise in the Grand Experiment. The Devil’s voice maps the thermodynamic arc of freedom against reason’s perimeter, invoking Americana’s wild frontier as a Blakean crucible of transformation.
 
 1. That man has two real existing principles, viz., a Body and a Soul.
 

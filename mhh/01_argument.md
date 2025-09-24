@@ -1,10 +1,12 @@
-# THE MARRIAGE OF HEAVEN AND HELL
+# The Argument: Fourfold Vision and Generative Turning Points
 
 ## BY WILLIAM BLAKE
 
 
 
-## THE ARGUMENT
+## Rintrah's Quantum Roar: Oppositions Enmeshed
+Evolution is a fourfold dynamic: imagination, memory, reason, and energy intertwine in a synergy of tension and release. In this crucible of generativity, the mind minimizes surprise—in the spirit of the Free Energy Principle—sculpting trajectories across an information geometric manifold. Each adversarial force becomes a pivoting axis, a turning point toward emergent order and Blakean comprehension.
+
 Rintrah roars and shakes his fires in the burden'd air,
 Hungry clouds swag on the deep.
 Once meek, and in a perilous path

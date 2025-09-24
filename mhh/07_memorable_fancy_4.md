@@ -1,7 +1,8 @@
-## A MEMORABLE FANCY
-An Angel came to me and said: "O pitiable foolish young man! O horrible, O dreadful state! Consider the hot burning dungeon thou art preparing for thyself to all Eternity, to which thou art going in such career."
+## Fourfold Dialectic: Abyssal Turning Points
 
-I said: "Perhaps you will be willing to show me my eternal lot, and we will contemplate together upon it, and see whether your lot or mine is most desirable."
+An Angel unfolded the fourfold axes—imagination, memory, reason, and energy—mapping an abyssal manifold of belief. "Behold the turning points you forge through each inference, young seer, tracing a thermodynamic frontier toward your eternal locus."
+
+I replied: "Let us trace the geodesic of our fates across this manifold, and discern which attractor holds dominion."
 
 So he took me through a stable, and through a church, and down into the church vault, at the end of which was a mill; through the mill we went, and came to a cave; down the winding cavern we groped our tedious way, till a void boundless as a nether sky appeared beneath us, and we held by the roots of trees, and hung over this immensity; but I said: "If you please, we will commit ourselves to this void, and see whether Providence is here also; if you will not, I will." But he answered: "Do not presume, O young man; but as we here remain, behold thy lot, which will soon appear when the darkness passes away.
 

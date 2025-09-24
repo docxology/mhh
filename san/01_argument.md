@@ -1,15 +1,15 @@
-# The Argument: Contraries and Progression
+# This is not an Argument: Contraries and Progression
 
-## Rintrah's Roar: Oppositions Unleashed
+## Rintrah's Roar: Oppositions Juxtaposed
 
 ### Hermetic Paradox
-Evolution requires the marriage of contraries. Without opposition, there can be no true progress—Rintrah roars and shakes his fires in the burden'd air, attraction draws us toward centrifugal escape, reason dissolves in energy's heat, love and death intertwine in life's essential tension.
+Evolution is enacted by the wedding and marriage of contraries. Without opposition, there can be no true progress—Rintrah roars and shakes his fires in the burden'd air, attraction draws us toward centrifugal escape, reason dissolves in energy's heat, love and death intertwine in life's essential tension.
 
 ### Synergetic Transmutation
 True alchemy transforms base elements into something precious—consciousness emerges from raw experience, stability reveals itself through apparent contradiction. Tensegrity structures show how opposing forces create stability: compression and tension working together to form structures stronger than either could achieve alone.
 
-### Rosicrucian Biosphere
-Microbial life demonstrates the fourfold nature of opposition: chemotactic movement refines precision against evolutionary pressure. Continental plates shift and fracture, maintaining planetary equilibrium through necessary disruption—each tectonic movement recalibrating the earth's balance across time and space.
+### Fractitious Biosphere
+Cellular life demonstrates the fourfold nature of opposition: chemotactic movement refines precision against evolutionary pressure. Continental plates shift and fracture, maintaining planetary equilibrium through necessary disruption—each tectonic movement recalibrating the earth's balance across time and space.
 
 Fungal networks extend through soil, sensing nutrient gradients through chemical signals—attraction and repulsion work in balance, these networks learning environmental patterns through their very embodiment of action.
 

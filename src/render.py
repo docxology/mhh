@@ -371,7 +371,7 @@ class SANRenderer:
         combined_parts.append("# Synthesis of Agent and Niche")
         combined_parts.append("## The Marriage of Heaven and Hell")
         combined_parts.append("")
-        combined_parts.append("*A dialogue between William Blake's revolutionary vision and contemporary ecological psychology*")
+        combined_parts.append("*A dialogue between William Blake's vision and contemporary ecological psychology*")
         combined_parts.append("")
 
         # Process each section

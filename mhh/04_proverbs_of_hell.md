@@ -1,4 +1,7 @@
-## PROVERBS OF HELL
+## Manifold Proverbs of Hell: Geodesics of Desire
+
+These infernal axioms trace a generative information manifold; each dictum a local attractor guiding the minimization of surprise toward Blakean comprehension.
+
 In seed-time learn, in harvest teach, in winter enjoy.
 
 Drive your cart and your plough over the bones of the dead.
@@ -63,13 +66,13 @@ The bird a nest, the spider a web, man friendship.
 
 The selfish smiling fool and the sullen frowning fool shall be both thought wise that they may be a rod.
 
-What is now proved was once only imagined.
+What is now proved was once only imagined in the hidden folds of the mind’s information geometry.
 
 The rat, the mouse, the fox, the rabbit watch the roots; the lion, the tiger, the horse, the elephant watch the fruits.
 
-The cistern contains, the fountain overflows.
+The cistern holds a local minimum; the manifold overflows with global synergies.
 
-One thought fills immensity.
+One thought traces a geodesic across immensity.
 
 Always be ready to speak your mind, and a base man will avoid you.
 
