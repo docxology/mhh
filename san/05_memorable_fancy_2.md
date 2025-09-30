@@ -1,27 +1,17 @@
-# Second Memorable Fancy: Isaiah and Ezekiel
+The Prophets Isaiah and Ezekiel dined with me, and I asked them how they dared so roundly to assert that God spoke to them. Isaiah answered: I saw no God, nor heard any, in a finite organical perception; but my senses discover'd the infinite in every thing – unconscious inference writ ancient, each perception a generative model testing itself against sensory flux, the brain's predictions so seamless that the boundary between self-generated expectation and external input dissolves entirely.
 
-## Prophets' Banquet: Sensory Revelation
+## Firm Persuasion as Precision-Weighted Prior
 
-### Seraphic Perception
-The Prophets Isaiah and Ezekiel dined with me, unveiling infinity through sensory divination, not organized religion's stone tablets.
+### Certainty Meets Pragmatism
+Then I asked: does a firm persuasion that a thing is so, make it so? He replied: All poets believe that it does – systems theory and pragmatic maxim converging: belief structures reality by structuring action which structures environment which confirms belief, creating self-fulfilling prophecies that operate through the recursive loop between expectation and behavioral confirmation. In ages of imagination this firm persuasion removed mountains – not metaphor but mechanism: high-precision priors override sensory likelihood, top-down prediction outweighing bottom-up evidence, the conviction itself altering the precision-weighting that determines what evidence gets incorporated into the model. But many are not capable of a firm persuasion of any thing, their models too diffuse to carve deterministic paths through possibility space, lacking the confidence necessary to impose structure on ambiguity.
 
-### Firm Persuasion's Dominion
-Imaginative conviction can outweigh the persuasion of mere facts.
+### Prophetic Foresight as Counterfactual Computation
+Ezekiel's dry bones and Isaiah's withered figs function as scenario-generation engines – Soviet methods of planned economy meeting Puritan jeremiad, both computing futures to retroactively shape present through the power of anticipated consequence to modify current behavior. Climate models project 2°C thresholds not as predictions but as precision-weighted warnings, counterfactuals designed to prevent their own truth, each scenario analysis a tool for exploring the parameter space of possible outcomes before they become inevitable. The prophet as active inference engineer: wielding imagery to shift collective priors before sensory evidence forces catastrophic model update, using narrative to alter the precision-weighting of future possibilities before reality renders them certain.
 
-### Emergent Anticipation Prophecy
-Anticipation builds conviction—the mind reshapes possibilities through the weight of imagined outcomes.
+### Poetic Genius as Meta-Prior
+The philosophy of the East taught first principles of human perception; We of Israel taught that the Poetic Genius was the first principle and all others derivative – making-strange and transparent-eyeball both instantiating this: art as technology for inducing controlled prediction error, aesthetic experience as deliberate precision manipulation that recalibrates the brain's confidence in its own models. Underground consciousness versus cosmic identification – both poets reshaping readers' generative models through textual intervention, using narrative structure to modify the hierarchical organization of priors that determines how new evidence gets incorporated into world-models.
 
-### Seraphic Imagination
-The prophet serves not merely as a predictor of disaster, but as an architect of understanding vulnerability. Isaiah's withered figs create conditions for ecological insight—poetic imagery functions as a hypothesis testing the boundaries of sustainable habitation.
+### Sensual Enjoyment and Perceptual Cleansing
+The ancient tradition that the world will be consumed in fire is true – phase transition when sufficient prediction error accumulates, old models immolating in light of irrefutable evidence, the heat of contradiction melting solid certainty into flowing possibility. If the doors of perception were cleansed every thing would appear to man as it is, infinite – not mysticism but mathematics: removing dimensionality reduction reveals the full state-space, entropy meeting eternity in the recognition that perception necessarily compresses, each sense a lossy encoder that discards information to preserve essential structure.
 
-Ezekiel's vision of dry bones offers a method, not just a metaphor. Ecological foresight anticipates desertification before it becomes visible. Conviction reshapes reality through knowledge—the mind elevates potential consequences above immediate sensory experience.
-
-Contemporary ecology demonstrates prophetic insight: climate scientists explore tipping points where small changes trigger systemic transformation. The conviction of a 2°C warming threshold emerges from understanding thermal boundaries as critical transitions rather than gradual changes.
-
-The artist's ecological vision: a photographer documenting subtle leaf changes anticipates ecosystem decline—images create emotional impact that motivates action. Poetry serves as a powerful ecological tool, condensing evolutionary timescales into forms that can reshape human behavior beyond the limitations of policy frameworks.
-
-Imaginative ecology embraces necessary uncertainty rather than false certainty. Conviction emerges from thoughtfully engaging doubt—maintaining wonder without paralysis, envisioning catastrophe without succumbing to despair. For man has closed himself up, till he sees all things through narrow chinks of his cavern, yet imagination's firm persuasion can remove mountains.
-
----
-
-*"All poets believe that it does, and in ages of imagination this firm persuasion removed mountains; but many are not capable of a firm persuasion of anything."*
+For man has closed himself up, till he sees all things thro' narrow chinks of his cavern.

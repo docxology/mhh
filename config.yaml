@@ -1,0 +1,19 @@
+# SAN Project Configuration
+# Front matter for PDF generation
+
+# Author Information
+author:
+  name: "Daniel Ari Friedman"
+  orcid: "0000-0001-6232-9096"  # Placeholder ORCID
+  email: "daniel@activeinference.institute"
+
+# Publication Information
+publication:
+  doi: "https://doi.org/10.5281/zenodo.17235138" 
+  github_url: "https://github.com/docxology"
+  date: "2025-09-30"
+
+# Project Information
+project:
+  title: "Synthesis of Agent and Niche: The Marriage of Heaven and Hell"
+  subtitle: "A Dialogue Between Contemporary Ecological Psychology and William Blake's Vision"

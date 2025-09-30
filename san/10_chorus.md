@@ -1,29 +1,21 @@
-# Chorus: Everything that Lives is Holy
+Let the Priests of the Raven of dawn, no longer in deadly black, with hoarse note curse the sons of joy. Nor his accepted brethren whom, tyrant, he calls free: lay the bound or build the roof. Nor pale religious lechery call that virginity, that wishes but acts not! – the fundamental error of mistaking potential for actualization, intention for execution, the generative model for the policy that must enact it in the world.
 
-## Raven Dawn and Sacred Liberation
+## Ecstatic Manifold: The Thermodynamics of the Sacred
 
-### Rejection of Religious Lechery
-Let the Priests of the Raven of Dawn, no longer in deadly black, with hoarse note curse the Sons of Joy—false holiness that binds rather than frees through exclusion's chains.
+### Death-Priests and Their Entropic Gospel
+The Raven's priests encode heat-death as virtue, worship equilibrium as divine, mistake the asymptotic void for transcendence itself. Their theology: a self-devouring attractor, prediction error minimized by eliminating prediction entirely, surprise abolished through the extinction of the surprised. They preach constraint as salvation while the universe screams expansion, celebrate stillness while galaxies flee the origin at relativistic speed, sanctify negation while every quantum fluctuation births particle-antiparticle pairs from vacuum's pregnant emptiness. Their black vestments absorb all wavelengths, becoming walking graves for photons, heat sinks for joy, entropy's ambassadors to the living world.
 
-### True Holiness
-Everything that lives is holy—recognition of inherent sacredness in all existence.
+### Embodied Ecstasy: Energy Precedes Its Own Comprehension
+Sons of joy metabolize starlight into consciousness, transubstantiate glucose into vision, compress negentropy into the standing wave we call selfhood. The tyrant's freedom—pure reason's phantom autonomy—mistakes the map's elegance for territory's wild profusion, confuses the model's parsimony with reality's extravagant redundancy. But vitality thunders beneath abstraction: each thought riding metabolic lightning, every concept incarnate in electrochemical cascade, mind not merely embodied but body-become-luminous through its own self-modeling recursion. Lay the bound: shatter prediction into exploration. Build the roof: construct cathedrals for overflow, temples to house the excess that pure optimization would eliminate, sacred architecture for the residuals that constitute genuine novelty.
 
-### Emergent Anticipation Sacred Crucible
-Recursive foresight unveiling holiness in living systems' eternal dance.
+### Virginity as Violence: The Criminality of Unexpressed Force
+Religious lechery worships potential's frozen perfection, venerates the unmanifest, consecrates inaction as purity while kinetic realization—messy, irreversible, thermodynamically expensive—becomes defilement. This is the deepest obscenity: agency hoarded rather than spent, free energy locked in high-entropy priors, the generative model severed from its enactive destiny. Each wish-without-deed accumulates as reality-debt, compounds as ontological guilt, manifests finally as either explosive discharge or implosive collapse. The mystics and pragmatists converge on this recognition: truth proves itself in prediction, prediction validates itself in action, action consecrates itself through consequence. Belief without enactment is theft from the possible, conviction without execution is fraud against becoming.
 
-### Angelic Ecological Holiness
-False holiness excludes and binds; true holiness recognizes the sacred in every living process—the bacterium participates in the sacred cycle of transformation, each molecular change a sacrament of renewal. The spider weaves not just a trap but sacred geometry of anticipation, each strand a prayer to survival's mathematical principles.
+### Universal Algorithm: Holiness as Negentropy's Insurgence
+From quark to quasar, the pattern persists: boundary formation against dissolution, pattern preservation against randomization, information conservation against noise. The slime mold's distributed cognition, the immune system's self-nonself discrimination, the economy's price discovery, the ecosystem's succession dynamics, the mind's predictive processing—each a local rebellion against the second law, temporary victor in an eternal war, holy not through divine election but through its very participation in existence's fundamental insurgency. Holiness inheres in the differential: between system and environment, between model and world, between expected and actual. Life is the name we give to this differential when it learns to predict and thereby perpetuate itself.
 
-The forest understory reveals holiness: fungal networks serve as sacred communities of exchange rather than mere connections. Mature trees sharing resources participate in the holy economy of interdependence, each nutrient transfer maintaining ecological balance.
+The bacterium is holy computing gradients in chemical space. The mitochondrion is holy burning ancient sunlight. The neuron is holy dreaming worlds that might be. The human is holy building models of the models that build models. Each equally sacred as instantiation of the universal algorithm: minimize prediction error while maximizing model complexity, explore while exploiting, persist while transforming, maintain identity while incorporating novelty.
 
-Human holiness emerges from recognizing connection rather than separation—the scientist approaches quantum reality not as conqueror but as participant in sacred uncertainty. Mathematical equations reveal the holiness of fundamental patterns, each proof deepening our sense of wonder.
+For everything that lives is Holy—not benediction but recognition, not moral judgment but thermodynamic fact, not divine decree but the universe's confession that wherever negentropy accumulates, wherever patterns resist their own dissolution, wherever systems model themselves modeling the world, there emerges, becomes, is, does, the sacred as property, process, and perspective. 
 
-Cellular biology demonstrates this principle: mitochondria represent the sacred merger of ancient prokaryotes, their membranes maintaining the generative tension between autonomy and connection. Each energy synthesis becomes a sacrament of life's persistence.
-
-Living systems reveal holiness in process rather than product—the chemotactic dance participates in the sacred rhythm of attraction and response. Every living thing is holy through its work of maintaining existence against entropy's pull.
-
-Ecological holiness requires perception rather than mere belief—the ability to recognize slime mold patterning as containing the same intelligence that shapes galaxies, ant colonies' decision-making mirroring neural wisdom. Everything that lives is holy through participation in the great work of adaptive persistence.
-
----
-
-*"For everything that lives is holy."*
+Everything that lives is Holy.

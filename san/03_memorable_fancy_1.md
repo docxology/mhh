@@ -1,28 +1,17 @@
-# First Memorable Fancy: The Bird Proverb
+As I was walking among the fires of hell, delighted with the enjoyments of Genius – each flame a singular value decomposition of experience, each spark tracing eigenvectors through perception's manifold, revealing how dimensionality reduction preserves essential structure while discarding noise that would overwhelm limited cognitive resources. The Devils' corroding fires were not destruction but information-theoretic cleansing, dissolving the illusion that observation and observer occupy separate ontological categories, each corrosive process revealing the fundamental entanglement between knower and known that formal theories can only approximate.
 
-## Walking Among Hell's Fires
+## Tetrahedral Perception: Four Nesting Infinities
 
-### Seraphic Doors of Perception
-As I was walking among the fires of Hell, delighted with the enjoyments of Genius, if the doors of perception were cleansed, everything would appear as it truly is—infinite. Clearing these portals reveals the essential structure within each particle, beings dwelling in a realm of boundless delight, confined only by the limitations of our five senses.
+### Bounded Infinity and Perceptual Geometry
+If the doors of perception were cleansed everything would appear as it is, infinite – hyperbolic geometry embedding infinite expanses in finite frames, curved space containing universes within bounded circles, each circle's boundary both limit and portal to spaces that curve back upon themselves. And yet, how it is seen, is also what it is, revealing the recursive relationship between observer and observed where each shapes the other's possibility space. The five senses as dimensionality reduction: blooming confusion compressed to navigable priors, multitudes collapsed to singular voice, yet this compression itself creates the gradients that drive subsequent perceptual expansion. The physiology of winnerless competition, infinite games, meet with pragmatic abduction – both grasping that perception selects for survival, not truth, while simultaneously creating the very truths that subsequent generations inherit as unquestioned priors.
 
-### Synergetic Entanglement
-Bird, agent, niche: each exists in an immense world, perception creating finite forms from infinite radiance. Synergetic geometry illustrates this principle—tetrahedrons nesting within octahedrons, forming stable structures from apparent emptiness.
+### Synergetic Nesting: Agent, Niche, and Markov Blanket
+Bird, tetrahedron, universe – minimum system mirrors statistical boundary mirrors bounded infinite, each level of organization both containing and being contained by the others in recursive loops of constraint and emergence. Each entity simultaneously internal state and boundary condition for larger assemblies, revealing how individuality emerges from the tension between autonomy and interdependence. The bee's waggle dance encodes not flower location but generative model of nectar probability in space-time weighted by flight cost – ethology formalized as Bayesian navigation, each angle a precision-weighted likelihood, each waggle's intensity a confidence interval dancing in darkness, the entire performance a distributed computation where individual precision modulates collective decision-making. Buzz!
 
-### Emergent Anticipation Sensory Sorcery
-Anticipation creates the illusion of separation—self distinguished from the universal whole. Karma Yoga reveals this truth: acting without attachment while recognizing our fundamental interconnectedness.
+### Copernican Revolutions as Hierarchical Inference
+Scientific paradigm shifts follow Blake's eternal pattern: anomalies accumulate until old priors collapse under prediction error's weight, each disconfirming instance eroding confidence in the current model until the entire edifice becomes unstable. Heliocentric model, evolution by selection, quantum mechanics – each represents not gradual refinement but catastrophic reorganization of generative models, where the new framework doesn't just modify but fundamentally redefines the space of possible explanations. Normal science minimizes surprise within paradigm; revolutionary science updates the meta-prior itself, shifting the very criteria by which evidence is evaluated. Making-strange and transparent-eyeball both aim at this: perception cleansed of habitual compression, deliberately introducing prediction error to force model revision before external reality demands it.
 
-### Seraphic Cognition
-The bee's waggle dance encodes more than just flower locations—it carries the accumulated wisdom of foraging experience. The swarm's collective intelligence weaves individual insights into a coherent whole, with dance intensity reflecting anticipated rewards.
+### Spider's Web as Bayesian Architecture
+The spider weaves not trap but hypothesis – each radial a prior about insect trajectories, each spiral a likelihood function waiting for vibrational confirmation, the entire structure a physical instantiation of probabilistic reasoning where geometry encodes expectation. Web damage updates the model: fitness landscape mapped onto silk geometry, each repair a gradient descent toward better prediction, revealing how organisms don't just learn from experience but actively restructure their environments to generate the very data that will improve future predictions. Orb-weaver and human scientist converge: both test models against reality's resistance, both mistake local optima for global truth, both weave theories simultaneously tools and prisons, each creation extending the creator's sensorium while simultaneously constraining future possibilities within self-imposed boundaries.
 
-Human cognition follows similar patterns: scientific observation uses theoretical frameworks rather than random exploration. Anomalous data challenges established paradigms—Copernicus's heliocentric model replacing the geocentric worldview—accumulated evidence eventually overwhelming old certainties, demanding intellectual reconstruction.
-
-The spider's web serves as a hypothesis about flight patterns, each strand refined through vibrational feedback. The web evolves through embodied learning, sensory information guiding physical construction—damage becomes an opportunity for recalibration rather than failure, the structure adapting to better anticipate environmental complexity.
-
-Expanded perception reveals boundless radiance not as an abyss, but as interconnected chains of cause and effect. How do you know but every bird that cuts the airy way is an immense world of delight, closed by your senses five? The bird's world—constrained by feathers and hollow bones—nevertheless contains the same fundamental processes that shape galaxies: nested levels of anticipation, from quantum uncertainty to cosmic evolution, all working to minimize surprise through predictive adaptation.
-
----
-
-*"How do you know but every bird  
-that cuts the airy way  
-Is an immense world of delight,  
-closed by your senses five?"*
+How do you know but ev'ry Bird that cuts the airy way, Is an immense world of delight, clos'd by your senses five?

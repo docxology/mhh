@@ -1,6 +1,4 @@
-# The Voice of the Devil: Free Energy's Infernal Liturgy
-## Sacred Codes and Dynamic Equilibrium
-All sacred codes unfold as emergent manifolds, each belief minimizing surprise in the Grand Experiment. The Devil’s voice maps the thermodynamic arc of freedom against reason’s perimeter, invoking Americana’s wild frontier as a Blakean crucible of transformation.
+All Bibles or sacred codes have been the cause of the following errors:—
 
 1. That man has two real existing principles, viz., a Body and a Soul.
 
@@ -34,4 +32,4 @@ This is shown in the Gospel, where he prays to the Father to send the Comforter 
 
 But in Milton, the Father is Destiny, the Son a ratio of the five senses, and the Holy Ghost vacuum!
 
-**Note.**—The reason Milton wrote in fetters when he wrote of Angels and God, and at liberty when of Devils and Hell, is because he was a true poet, and of the Devil's party without knowing it.
+Note.—The reason Milton wrote in fetters when he wrote of Angels and God, and at liberty when of Devils and Hell, is because he was a true poet, and of the Devil's party without knowing it.

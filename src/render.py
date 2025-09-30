@@ -6,9 +6,11 @@ Combines numbered poem sections with corresponding SAN modules
 
 import os
 import re
+import yaml
 from pathlib import Path
 from typing import Dict, List
 import markdown
+from datetime import datetime
 
 try:
     from weasyprint import HTML, CSS
@@ -26,6 +28,9 @@ class SANRenderer:
         self.mhh_dir = project_root / "mhh"
         self.san_dir = project_root / "san"
 
+        # Load configuration
+        self.config = self.load_config()
+
         # Mapping of numbered sections
         self.section_mapping = {
             '01': 'argument',
@@ -39,6 +44,31 @@ class SANRenderer:
             '09': 'song_of_liberty',
             '10': 'chorus'
         }
+
+    def load_config(self) -> dict:
+        """Load configuration from config.yaml file."""
+        config_file = self.project_root / "config.yaml"
+        if config_file.exists():
+            with open(config_file, 'r', encoding='utf-8') as f:
+                return yaml.safe_load(f)
+        else:
+            # Return default config if file doesn't exist
+            return {
+                'author': {
+                    'name': 'William Blake (Reimagined)',
+                    'orcid': 'https://orcid.org/0000-0000-0000-0000',
+                    'email': 'blake@san-project.org'
+                },
+                'publication': {
+                    'doi': 'https://doi.org/10.5281/zenodo.1234567',
+                    'github_url': 'https://github.com/san-project/mhh',
+                    'date': datetime.now().strftime('%Y-%m-%d')
+                },
+                'project': {
+                    'title': 'Synthesis of Agent and Niche: The Marriage of Heaven and Hell',
+                    'subtitle': 'A Dialogue Between William Blake\'s Vision and Contemporary Ecological Psychology'
+                }
+            }
 
     def load_mhh_section(self, section_num: str) -> str:
         """Load a numbered MHH poem section."""
@@ -63,7 +93,20 @@ class SANRenderer:
         # Title and introduction
         html_parts.append('<h1>Synthesis of Agent and Niche</h1>')
         html_parts.append('<h2>The Marriage of Heaven and Hell</h2>')
-        html_parts.append('<p class="subtitle"><em>A dialogue between William Blake\'s revolutionary vision and contemporary ecological psychology</em></p>')
+        html_parts.append('<p class="subtitle"><em>A dialogue between William Blake\'s revolutionary vision and esoteric ecological psychology</em></p>')
+        html_parts.append('<p class="epistemic-status"><em>Epistemic status: Definitely Speculative & Claude 4.5-pilled</em></p>')
+
+        # Front matter - placed after title to appear on page 1 below the title block
+        html_parts.append('<div class="front-matter">')
+        html_parts.append('<div class="front-matter-content">')
+        html_parts.append(f'<p class="author"><strong>Author:</strong> {self.config["author"]["name"]}</p>')
+        html_parts.append(f'<p class="orcid"><strong>ORCID:</strong> <a href="{self.config["author"]["orcid"]}">{self.config["author"]["orcid"]}</a></p>')
+        html_parts.append(f'<p class="email"><strong>Email:</strong> <a href="mailto:{self.config["author"]["email"]}">{self.config["author"]["email"]}</a></p>')
+        html_parts.append(f'<p class="doi"><strong>DOI:</strong> <a href="{self.config["publication"]["doi"]}">{self.config["publication"]["doi"]}</a></p>')
+        html_parts.append(f'<p class="github"><strong>GitHub:</strong> <a href="{self.config["publication"]["github_url"]}">{self.config["publication"]["github_url"]}</a></p>')
+        html_parts.append(f'<p class="date"><strong>Date:</strong> {self.config["publication"]["date"]}</p>')
+        html_parts.append('</div>')
+        html_parts.append('</div>')
 
         # Process each section
         for section_num, module_name in self.section_mapping.items():
@@ -108,19 +151,7 @@ class SANRenderer:
         lines = content.split('\n')
         cleaned_lines = []
 
-        # Define key Blake quotes to highlight in MHH content
-        key_quotes = [
-            "Without contraries is no progression. Attraction and repulsion, reason and energy, love and hate, are necessary to human existence.",
-            "Energy is the only life, and is from the Body; and Reason is the bound or outward circumference of Energy.",
-            "How do you know but every bird that cuts the airy way Is an immense world of delight, closed by your senses five?",
-            "Enough! or Too much.",
-            "All poets believe that it does, and in ages of imagination this firm persuasion removed mountains; but many are not capable of a firm persuasion of anything.",
-            "In the fifth chamber were unnamed forms, which cast the metals into the expanse.",
-            "But when he has done this, let him not say that he knows better than his master, for he only holds a candle in sunshine.",
-            "The worship of God is, honouring His gifts in other men each according to his genius, and loving the greatest men best.",
-            "The fire, the fire is falling!",
-            "For everything that lives is holy."
-        ]
+        # Key quotes list removed - no highlighting needed
 
         for i, line in enumerate(lines):
             # Remove markdown headers (#) and convert to clean text
@@ -145,12 +176,8 @@ class SANRenderer:
             elif line.startswith('__') and line.endswith('__'):
                 line = f'<strong>{line[2:-2]}</strong>'
             else:
-                # Check if this line contains a key Blake quote and highlight it
-                clean_line = line.strip()
-                for quote in key_quotes:
-                    if quote in clean_line:
-                        line = f'<span class="blake-quote">{line}</span>'
-                        break
+                # No highlighting applied
+                pass
 
             if line and line != '</p><p>':
                 cleaned_lines.append(line)
@@ -181,167 +208,232 @@ class SANRenderer:
             <meta charset="utf-8">
             <title>Synthesis of Agent and Niche</title>
             <style>
+                @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Crimson+Text:ital@0;1&display=swap');
+                
                 body {{
-                    font-family: 'Times New Roman', serif;
-                    line-height: 1.6;
-                    margin: 2cm;
-                    color: #333;
-                    font-size: 12pt;
+                    font-family: 'Cormorant Garamond', 'Crimson Text', 'Palatino', 'Book Antiqua', serif;
+                    line-height: 1.7;
+                    margin: 1cm;
+                    color: #1a1a1a;
+                    font-size: 11.5pt;
+                    background: linear-gradient(to bottom, #fafafa 0%, #f5f5f5 100%);
                 }}
 
                 .subtitle {{
-                    font-size: 18pt;
-                    color: #666;
-                    margin-bottom: 2em;
+                    font-size: 16pt;
+                    color: #555;
+                    margin-bottom: 1em;
                     text-align: center;
+                    font-style: italic;
+                    letter-spacing: 0.5pt;
+                }}
+
+                .epistemic-status {{
+                    font-size: 12pt;
+                    color: #777;
+                    margin-bottom: 1.5em;
+                    text-align: center;
+                    font-style: italic;
+                    letter-spacing: 0.3pt;
+                }}
+
+                /* Front matter styling */
+                .front-matter {{
+                    margin: 0.5em 0 2em 0;
+                    padding: 1em;
+                    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+                    border: 1px solid #dee2e6;
+                    border-radius: 8px;
+                    page-break-before: avoid;
+                    page-break-after: avoid;
+                }}
+
+                .front-matter-content {{
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 1em;
+                    font-size: 10pt;
+                    line-height: 1.5;
+                }}
+
+                .front-matter p {{
+                    margin: 0.3em 0;
+                    padding: 0;
+                }}
+
+                .front-matter a {{
+                    color: #495057;
+                    text-decoration: none;
+                }}
+
+                .front-matter a:hover {{
+                    text-decoration: underline;
+                }}
+
+                .author, .orcid, .email, .doi, .github, .date {{
+                    font-family: 'Crimson Text', serif;
                 }}
 
                 h1 {{
-                    font-size: 40pt;
-                    color: #2c3e50;
+                    font-size: 36pt;
+                    color: #1a1a1a;
                     text-align: center;
-                    margin-bottom: 0.5em;
-                    border-bottom: 3px solid #3498db;
-                    padding-bottom: 0.3em;
+                    margin-top: 0;
+                    margin-bottom: 0.3em;
+                    font-weight: 600;
+                    letter-spacing: 1pt;
+                    text-transform: uppercase;
+                    border-bottom: 1px solid #666;
+                    padding-bottom: 0.5em;
+                    page-break-after: avoid;
                 }}
 
                 h2 {{
-                    font-size: 24pt;
-                    color: #2c3e50;
-                    margin-top: 2em;
-                    margin-bottom: 1em;
+                    font-size: 20pt;
+                    color: #2c2c2c;
+                    margin-top: 0.8em;
+                    margin-bottom: 1.2em;
                     page-break-after: avoid;
+                    font-weight: 600;
                 }}
 
                 h2.section-title {{
                     text-align: center;
-                    color: #34495e;
-                    font-size: 22pt;
-                    margin-top: 1.5em;
+                    color: #1a1a1a;
+                    font-size: 18pt;
+                    margin-top: 0;
                     margin-bottom: 1em;
+                    font-variant: small-caps;
+                    letter-spacing: 2pt;
+                    border-bottom: 1px solid #999;
+                    padding-bottom: 0.5em;
+                    page-break-before: always;
+                    page-break-after: avoid;
                 }}
 
                 h3 {{
-                    font-size: 18pt;
-                    margin-top: 1.5em;
-                    margin-bottom: 0.8em;
-                    font-weight: bold;
+                    font-size: 15pt;
+                    margin-top: 1.8em;
+                    margin-bottom: 1em;
+                    font-weight: 600;
+                    font-variant: small-caps;
+                    letter-spacing: 0.5pt;
                 }}
 
                 hr {{
                     border: none;
-                    height: 2px;
-                    background-color: #bdc3c7;
-                    margin: 2em 0;
+                    height: 1px;
+                    background: linear-gradient(to right, transparent, #999, transparent);
+                    margin: 0.5em 0;
                     page-break-after: avoid;
                 }}
 
                 p {{
-                    margin-bottom: 0.8em;
+                    margin-bottom: 0.9em;
                     text-align: justify;
+                    hyphens: auto;
+                    -webkit-hyphens: auto;
                 }}
 
                 strong {{
-                    font-weight: bold;
-                    color: #2c3e50;
+                    font-weight: 600;
+                    color: #1a1a1a;
                 }}
 
                 em {{
                     font-style: italic;
-                    color: #555;
+                    color: #444;
                 }}
 
                 blockquote {{
-                    border-left: 4px solid #95a5a6;
-                    padding-left: 1em;
-                    margin: 1em 0;
+                    border-left: 3px solid #999;
+                    padding-left: 1.5em;
+                    margin: 1.5em 0;
                     font-style: italic;
-                    color: #555;
-                    background-color: #ecf0f1;
-                    padding: 1em;
-                    border-radius: 4px;
+                    color: #444;
                 }}
 
-                /* Two-column table layout */
+                /* Two-column table layout with refined aesthetics */
                 .section-container {{
                     width: 100%;
-                    margin: 1.5em 0;
-                    border: 1px solid #bdc3c7;
-                    border-radius: 8px;
+                    margin: 0.5em 0 2em 0;
+                    border: 1px solid #ccc;
                     border-collapse: collapse;
                     page-break-inside: avoid;
+                    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
                 }}
 
                 .section-container td {{
                     vertical-align: top;
-                    padding: 1.2em;
+                    padding: 1.5em;
                     width: 50%;
                 }}
 
                 .san-column {{
-                    background-color: #f8f9fa;
-                    border-right: 3px solid #3498db;
+                    background: linear-gradient(135deg, #f8f9fa 0%, #f0f2f5 100%);
+                    border-right: 2px dashed #000000;
                 }}
 
                 .san-column h3 {{
-                    color: #2c3e50;
-                    border-bottom: 2px solid #3498db;
-                    padding-bottom: 0.3em;
-                    margin-bottom: 0.8em;
+                    color: #1a1a1a;
+                    border-bottom: 2px solid #2d7a8a;
+                    padding-bottom: 0.5em;
+                    margin-bottom: 1em;
+                    font-size: 14pt;
                 }}
 
                 .san-column strong {{
-                    color: #2980b9;
+                    color: #1a5568;
                 }}
 
                 .mhh-column {{
-                    background-color: #ffffff;
+                    background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
                 }}
 
                 .mhh-column h3 {{
-                    color: #e74c3c;
-                    border-bottom: 2px solid #e74c3c;
-                    padding-bottom: 0.3em;
-                    margin-bottom: 0.8em;
+                    color: #1a1a1a;
+                    border-bottom: 2px solid #b8860b;
+                    padding-bottom: 0.5em;
+                    margin-bottom: 1em;
+                    font-size: 14pt;
                 }}
 
                 .mhh-column strong {{
-                    color: #c0392b;
+                    color: #6b5416;
                 }}
 
-                /* Poetry formatting for MHH column */
+                /* Enhanced poetry formatting for MHH column */
                 .mhh-column p {{
-                    margin-bottom: 0.5em;
-                    line-height: 1.4;
+                    margin-bottom: 0.7em;
+                    line-height: 1.6;
                 }}
 
                 .mhh-column em {{
-                    color: #8e44ad;
+                    color: #5a5a5a;
                 }}
 
-                /* Connection styling for Blake quotes */
-                .mhh-column .blake-quote {{
-                    border-left: 3px solid #e74c3c;
-                    padding-left: 1em;
-                    background-color: #fdf2f2;
-                    font-weight: bold;
-                    margin: 1em 0;
-                    font-style: italic;
+                /* Blake quote styling removed */
+
+                /* Technical terms highlighting */
+                .san-column p {{
+                    position: relative;
                 }}
 
-                /* Page layout */
+                /* Page layout with refined margins */
                 @page {{
                     size: A4 landscape;
-                    margin: 1.5cm;
+                    margin: 1cm;
                 }}
 
-                /* Print-specific adjustments */
+                /* Print-specific refinements */
                 @media print {{
                     body {{
-                        font-size: 11pt;
+                        font-size: 10.5pt;
+                        background: white;
                     }}
                     .section-container {{
                         break-inside: avoid;
+                        box-shadow: none;
                     }}
                     .san-column, .mhh-column {{
                         page-break-inside: avoid;
@@ -372,6 +464,8 @@ class SANRenderer:
         combined_parts.append("## The Marriage of Heaven and Hell")
         combined_parts.append("")
         combined_parts.append("*A dialogue between William Blake's vision and contemporary ecological psychology*")
+        combined_parts.append("")
+        combined_parts.append("*Epistemic status: Definitely Speculative & Claude 4.5-pilled*")
         combined_parts.append("")
 
         # Process each section

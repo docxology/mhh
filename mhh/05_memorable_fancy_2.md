@@ -1,9 +1,10 @@
-## Memorable Fancy: Prophetic Comprehensivity in Fourfold Vision
-The Prophets Isaiah and Ezekiel convened in a locus of unfolding infinities, mapping the manifold of revelation. I queried their bold conjectures, suspecting cognitive priors might warp reception.
+The ancient poets animated all sensible objects with Gods or Geniuses, calling them by the names and adorning them with properties of woods, rivers, mountains, lakes, cities, nations, and whatever their enlarged and numerous senses could perceive. And particularly they studied the Genius of each city and country, placing it under its mental deity. Till a system was formed, which some took advantage of and enslaved the vulgar by attempting to realize or abstract the mental deities from their objects. Thus began Priesthood. Choosing forms of worship from poetic tales. And at length they pronounced that the Gods had ordered such things. Thus men forgot that all deities reside in the human breast.
 
-Isaiah answered: "I detected no deity within finite senses; my perceptual engine performed active inference, minimizing surprise across an infinite manifold. Each indignation crystallized into a generative posterior."
+The Prophets Isaiah and Ezekiel dined with me, and I asked them how they dared so roundly to assert that God spoke to them, and whether they did not think at the time that they would be misunderstood, and so be the cause of imposition.
 
-Then I inquired: "Does conviction reshape the belief landscape or merely trace its geodesics?"
+Isaiah answered: "I saw no God, nor heard any, in a finite organical perception: but my senses discovered the infinite in everything; and as I was then persuaded, and remained confirmed, that the voice of honest indignation is the voice of God, I cared not for consequences, but wrote."
+
+Then I asked: "Does a firm persuasion that a thing is so, make it so?"
 
 He replied: "All poets believe that it does, and in ages of imagination this firm persuasion removed mountains; but many are not capable of a firm persuasion of anything."
 
@@ -17,7 +18,7 @@ I also asked Isaiah what made him go naked and barefoot three years. He answered
 
 I then asked Ezekiel why he ate dung, and lay so long on his right and left side. He answered: "The desire of raising other men into a perception of the infinite. This the North American tribes practise. And is he honest who resists his genius or conscience, only for the sake of present ease or gratification?"
 
-***
+*  *  *
 The ancient tradition that the world will be consumed in fire at the end of six thousand years is true, as I have heard from Hell.
 
 For the cherub with his flaming sword is hereby commanded to leave his guard at [the] tree of life, and when he does, the whole creation will be consumed and appear infinite and holy, whereas it now appears finite and corrupt.

@@ -1,34 +1,113 @@
-# Proverbs of Hell: Infernal Wisdom
+In seed-time learn, in harvest teach, in winter enjoy.
 
-## Seasons of Wisdom: Learning, Teaching, Enjoyment
+Encode economic waves in agricultural rhythm, let each season become a phase in active inference's eternal cycle.
 
-### Aeonic Cycles
-In seed-time learn, in harvest teach, in winter enjoy—the three-fold process that turns life's eternal wheel through emergent anticipation.
+Compress ancestral errors into heuristics, fertilize future action through accumulated wisdom.
 
-### Contrarian Hermetics
-Excess, folly, waste: these transform apparent weakness into sources of resilience.
+Risk aversion as failed inference, creating the very vulnerabilities it seeks to avoid.
 
-### Archetypal Dominions
-Fool's wisdom, folly's persistence, knavery's cunning cloak.
+Unexpressed intentions festering as psychic debt, demanding pathological release.
 
-### Nether Emergent Anticipation Proverbs
-**Action precedes perception in building our worlds.** The beaver shapes the stream that shapes its dam—expectation guides sensation, each action testing the river's hidden flows.
+Living forward through memoryless present, unburdened by recursive self-consciousness.
 
-**Surprise refines our models.** Drought-resistant forests anticipate water scarcity—roots grow deep in response to subtle moisture gradients, not just visible soil cracks, embodying temporal awareness in tree intelligence.
+Gradient descent finding optima through persistent exploration of parameter space.
 
-**Wisdom emerges from correcting error.** Migrating birds integrate navigational mistakes into their understanding—turbulence refines their mental maps through continuous adjustment, revealing the principles of adaptive migration.
+Each vice a generative model protecting deeper priors from prediction error's corrosion.
 
-**Excess creates new possibilities.** Fungal networks embrace abundance over restraint—extensive filaments explore the soil thoroughly, their apparent waste revealing new nutrient pathways through transformative growth.
+Institutions monetizing the gap between expected and actual behavior.
 
-### Abyssal Applications
-Urban life embodies this infernal wisdom: entrepreneurs treat market volatility as a refining force rather than a threat. Cities transform population density into cultural innovation, their complex organization resembling the adaptive intelligence of ant colonies.
+Creaturely excess revealing variational principles optimizing fitness across diverse niches.
 
-Climate adaptation embraces uncertainty: coastal communities build resilient infrastructure anticipating floods, not just defending against them. Storm events validate the wisdom of preparation, unpredictability strengthening adaptive capacity.
+Evolutionary imperatives expressed through behavioral thermodynamics.
 
-Mental health treatment can benefit from controlled excess: exposure therapy deliberately engages anxiety, cognitive techniques intentionally amplify certain patterns—calculated risk expands our capacity to handle uncertainty beyond mere avoidance.
+Adaptive aggression encoding environmental complexity in affective display.
 
-Ecological restoration embraces necessary disruption: reintroducing predators to managed landscapes creates productive tension that establishes new ecological balances. What initially seems like excess becomes wisdom as native species adapt and thrive through challenging interactions—enough! or too much, the infernal wisdom finds perfect balance in dynamic excess.
+Emotions overshooting optima, becoming meta-predictions about environmental uncertainty.
 
----
+Phenomena too high-dimensional for human priors to compress without catastrophic loss.
 
-*"Enough! or Too much."*
+Displacement of responsibility encoding social deception in attributional bias.
+
+Affective states generating their opposites through dialectical necessity.
+
+Self-reliance as eigenmodel constraint finding natural dimensionality.
+
+Containment versus expansion as complementary error-correction strategies.
+
+Boundary-seeking through exploratory excess defining viable attractors.
+
+Thermodynamic irreversibility providing the gradient for computational emergence.
+
+Theorems emerging from low-confidence priors through iterative prediction error minimization.
+
+Exploration outperforming exploitation when fitness landscapes shift unexpectedly.
+
+Hierarchical dependency creating blind spots in adaptive learning.
+
+Complementary deceptions maintaining social equilibrium through mutual recognition.
+
+Temporal niches optimizing cognitive cycles across circadian rhythms.
+
+Asymmetric information creating exploitative gradients in social exchange.
+
+Semiotic coupling between linguistic and physical action potentials.
+
+Stagnation breeding toxicity in both hydraulic and informational systems.
+
+Inverted hierarchies revealing deeper structures of power and knowledge.
+
+Elemental interfaces encoding environmental affordances in sensory apparatus.
+
+Compensatory strategies emerging from variational necessity in resource-limited agents.
+
+Species-specific priors optimizing for divergent environmental niches.
+
+Reciprocal expectation encoding cooperative equilibria in distributed systems.
+
+Comparative benchmarks establishing normative standards through counterfactual reasoning.
+
+Hedonic homeostasis maintaining adaptive resilience against environmental perturbation.
+
+Embodied intelligence manifesting as species-specific cognitive adaptations.
+
+Selective attention optimizing reproductive and social control strategies.
+
+Emergent complexity arising from iterative variational refinement across temporal scales.
+
+Rigid constraint versus flexible adaptation in both material and cognitive architectures.
+
+Experiential wisdom versus perceptual novelty in adaptive valuation systems.
+
+Affective decoupling from instrumental action in pure contemplative states.
+
+Hierarchical integration across affective, cognitive, and sensorimotor domains.
+
+Environmental matching creating selective indifference to irrelevant stimuli.
+
+Monochromatic biases encoding species-specific perceptual constraints.
+
+Overflow states manifesting aesthetic value through variational excess.
+
+Cross-species strategy transfer revealing adaptive plasticity in behavioral repertoires.
+
+Nonlinear optimization discovering superior solutions through unconstrained exploration.
+
+Preempting maladaptive fixation through early intervention in generative model development.
+
+Anthropogenic perturbation creating fertile gradients for ecological succession and adaptation.
+
+Epistemic coupling requiring both comprehension and conviction for effective transmission.
+
+Crystallize amorphous potential through phase transitions into structured necessity.
+
+Synchronize oscillators across hierarchical scales through resonance and sympathetic vibration.
+
+Channel information flows along entropy gradients toward maximal complexity horizons.
+
+Break symmetry to manifest emergent order from chaotic generative potentials.
+
+Weave homeostasis through feedback loops and recursive error correction cycles.
+
+Precipitate qualitative shifts from quantitative accumulation through threshold phenomena.
+
+Enough! or Too much.

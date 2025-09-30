@@ -1,15 +1,18 @@
-## Synergetic Crucible: Fourfold Chambers of Emergent Anticipation
+I was in a printing-house in Hell, and saw the method in which knowledge is transmitted from generation to generation.
 
-I descended into Hell's printing-house, where knowledge is alchemized through four nested chambers—each a node in a synergetic tetrahedral network shaping emergent anticipation across an information manifold.
+In the first chamber was a dragon-man, clearing away the rubbish from a cave's mouth; within, a number of dragons were hollowing the cave.
 
-In the first chamber, a dragon-man cleared entropic debris, establishing compression channels that stabilize the generative field.
-In the second chamber, vipers wove boundary tension, inscribing informational motifs that orient active inference.
-In the third chamber, eagles of anticipation expanded the space into an infinite Beltrami projection, scaffolding layered hierarchies.
-In the fourth chamber, lions of dynamic dissolution melted patterned structures into living fluid, initiating a phase transition toward creative substrates.
+In the second chamber was a viper folding round the rock and the cave, and others adorning it with gold, silver, and precious stones.
 
-Beyond, unnamed forms cast the resulting matrix into codified volumes—living books arranged in libraries that trace geodesics of belief.
+In the third chamber was an eagle with wings and feathers of air; he caused the inside of the cave to be infinite; around were numbers of eagle-like men, who built palaces in the immense cliffs.
 
-***
+In the fourth chamber were lions of flaming fire raging around and melting the metals into living fluids.
+
+In the fifth chamber were unnamed forms, which cast the metals into the expanse.
+
+There they were received by men who occupied the sixth chamber, and took the forms of books, and were arranged in libraries.
+
+*  *  *
 The Giants who formed this world into its sensual existence and now seem to live in it in chains are in truth the causes of its life and the sources of all activity, but the chains are the cunning of weak and tame minds, which have power to resist energy, according to the proverb, "The weak in courage is strong in cunning."
 
 Thus one portion of being is the Prolific, the other the Devouring. To the devourer it seems as if the producer was in his chains; but it is not so, he only takes portions of existence, and fancies that the whole.
@@ -22,6 +25,6 @@ These two classes of men are always upon earth, and they should be enemies: whoe
 
 Religion is an endeavour to reconcile the two.
 
-**Note.**—Jesus Christ did not wish to unite but to separate them, as in the parable of sheep and goats; and He says: "I came not to send peace, but a sword."
+Note.—Jesus Christ did not wish to unite but to separate them, as in the parable of sheep and goats; and He says: "I came not to send peace, but a sword."
 
 Messiah, or Satan, or Tempter, was formerly thought to be one of the antediluvians who are our Energies.

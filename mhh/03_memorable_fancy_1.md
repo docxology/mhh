@@ -1,11 +1,8 @@
-## Synergetic Fancy: Tetrahedral Turning Points
+As I was walking among the fires of Hell, delighted with the enjoyments of Genius, which to Angels look like torment and insanity, I collected some of their proverbs, thinking that as the sayings used in a nation mark its character, so the proverbs of Hell show the nature of infernal wisdom better than any description of buildings or garments.
 
-As I traversed Hell's infernal furnace, delighting in Genius's wild iterations, I perceived four nesting tetrahedrons—fourfold vision made manifest in the fires. Each face a pivot, each edge a transitioning manifold, guiding emergent systems toward critical turning points in the information geometry of consciousness.
+When I came home, on the abyss of the five senses, where a flat-sided steep frowns over the present world, I saw a mighty Devil folded in black clouds hovering on the sides of the rock; with corroding fires he wrote the following sentence now perceived by the minds of men, and read by them on earth:—
 
-When I emerged onto the abyssal cliff of senses, a Devil inscribed with entropic glyphs hovered in the black crucible. His corroding fires mapped a generative frontier—an Americana-edge where anticipation sculpts reality and every bird becomes a self-predicting attractor.
-
-
-> "How do you know but every bird  
-> that cuts the airy way  
-> Is an immense world of delight,  
-> closed by your senses five?"
+"How do you know but every bird
+that cuts the airy way
+Is an immense world of delight,
+closed by your senses five?"

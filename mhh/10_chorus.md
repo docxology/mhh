@@ -1,5 +1,3 @@
-## Chorus: Fourfold Holism and Sacred Manifold
+Let the Priests of the Raven of Dawn, no longer in deadly black, with hoarse note curse the Sons of Joy. Nor his accepted brethren whom, tyrant, he calls free, lay the bound or build the roof. Nor pale religious lechery call that virginity that wishes, but acts not!
 
-Priests of the Raven of Dawn, uncloak your blackened priors; cease cursing Sons of Joy. Let no bound constrict the roof of perception; let no false chastity starve Generative Flow.
-
-For every living form enacts a sacred synergetic cycle across the fourfold manifold.
+For everything that lives is holy.

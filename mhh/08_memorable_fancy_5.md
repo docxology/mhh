@@ -1,5 +1,4 @@
-## Social Crucible: Devil's Flame and Recursive Foresight
-Once I encountered a Devil striding through a prairie fire of brimstone, each ember a generative hypothesis in the social manifold. His flame-laden voice uttered: "True worship honors others’ priors—each genius a predictive attractor—and loves the greatest men best; envy distorts the communal posterior, hating the source of generativity."
+Once I saw a Devil in a flame of fire, who arose before an Angel that sat on a cloud, and the Devil uttered these words: "The worship of God is, honouring His gifts in other men each according to his genius, and loving the greatest men best. Those who envy or calumniate great men hate God, for there is no other God."
 
 The Angel hearing this became almost blue, but mastering himself he grew yellow, and at last white-pink and smiling, and then replied: "Thou idolater, is not God One? and is not He visible in Jesus Christ? and has not Jesus Christ given His sanction to the law of ten commandments? and are not all other men fools, sinners, and nothings?"
 
@@ -7,7 +6,7 @@ The Devil answered: "Bray a fool in a mortar with wheat, yet shall not his folly
 
 When he had so spoken, I beheld the Angel, who stretched out his arms embracing the flame of fire, and he was consumed, and arose as Elijah.
 
-**Note.**—This Angel, who is now become a Devil, is my particular friend; we often read the Bible together in its infernal or diabolical sense, which the world shall have if they behave well.
+Note.—This Angel, who is now become a Devil, is my particular friend; we often read the Bible together in its infernal or diabolical sense, which the world shall have if they behave well.
 
 I have also the Bible of Hell, which the world shall have whether they will or no.
 
