@@ -1,6 +1,6 @@
 In seed-time learn, in harvest teach, in winter enjoy.
 
-Encode economic waves in agricultural rhythm, let each season become a phase in active inference's eternal cycle.
+Encode economic waves in agricultural rhythm, let each season become a phase in eternal cycle.
 
 Compress ancestral errors into heuristics, fertilize future action through accumulated wisdom.
 
@@ -26,11 +26,11 @@ Emotions overshooting optima, becoming meta-predictions about environmental unce
 
 Phenomena too high-dimensional for human priors to compress without catastrophic loss.
 
-Displacement of responsibility encoding social deception in attributional bias.
+Displacement of responsibility encodes social deception with attributional bias.
 
 Affective states generating their opposites through dialectical necessity.
 
-Self-reliance as eigenmodel constraint finding natural dimensionality.
+Self-reliance is eigenmodel constraint finding natural dimensionality.
 
 Containment versus expansion as complementary error-correction strategies.
 

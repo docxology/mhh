@@ -192,8 +192,13 @@ class SANRenderer:
 
         return content
 
-    def render_pdf(self, output_file: str = "san_complete.pdf"):
-        """Render the combined content to PDF."""
+    def render_pdf(self, output_file: str = "san_complete.pdf", high_quality: bool = True):
+        """Render the combined content to PDF with enhanced quality settings.
+        
+        Args:
+            output_file: Path to output PDF file
+            high_quality: If True, use 300 DPI resolution for print quality (default: True)
+        """
         if not WEASYPRINT_AVAILABLE:
             raise ImportError("WeasyPrint is required for PDF rendering. Install with: pip install weasyprint")
 
@@ -215,8 +220,11 @@ class SANRenderer:
                     line-height: 1.7;
                     margin: 1cm;
                     color: #1a1a1a;
-                    font-size: 11.5pt;
+                    font-size: 12pt;
                     background: linear-gradient(to bottom, #fafafa 0%, #f5f5f5 100%);
+                    text-rendering: optimizeLegibility;
+                    -webkit-font-smoothing: antialiased;
+                    -moz-osx-font-smoothing: grayscale;
                 }}
 
                 .subtitle {{
@@ -428,7 +436,7 @@ class SANRenderer:
                 /* Print-specific refinements */
                 @media print {{
                     body {{
-                        font-size: 10.5pt;
+                        font-size: 11pt;
                         background: white;
                     }}
                     .section-container {{
@@ -437,6 +445,13 @@ class SANRenderer:
                     }}
                     .san-column, .mhh-column {{
                         page-break-inside: avoid;
+                    }}
+                    
+                    /* Enhanced print quality */
+                    * {{
+                        -webkit-print-color-adjust: exact;
+                        print-color-adjust: exact;
+                        color-adjust: exact;
                     }}
                 }}
             </style>
@@ -447,12 +462,22 @@ class SANRenderer:
         </html>
         """
 
-        # Create PDF
+        # Create PDF with enhanced quality settings
         font_config = FontConfiguration()
         html_doc = HTML(string=full_html)
-        html_doc.write_pdf(output_file, font_config=font_config)
+        
+        # Use 300 DPI for high-quality print output (default is 96 DPI)
+        dpi = 300 if high_quality else 96
+        html_doc.write_pdf(
+            output_file, 
+            font_config=font_config,
+            resolution=dpi,
+            optimize_images=False,  # Preserve image quality
+            uncompressed_pdf=False  # Keep file size reasonable while maintaining quality
+        )
 
-        print(f"PDF rendered successfully: {output_file}")
+        quality_level = "high-quality (300 DPI)" if high_quality else "standard (96 DPI)"
+        print(f"PDF rendered successfully at {quality_level}: {output_file}")
 
     def render_markdown(self, output_file: str = "san_complete.md"):
         """Render the combined content to a single markdown file."""
