@@ -51,16 +51,16 @@ class SANRenderer:
             with open(config_file, 'r', encoding='utf-8') as f:
                 return yaml.safe_load(f)
         else:
-            # Return default config if file doesn't exist
+            # Return default config (mirrors config.yaml) if file doesn't exist
             return {
                 'author': {
-                    'name': 'William Blake (Reimagined)',
-                    'orcid': 'https://orcid.org/0000-0000-0000-0000',
-                    'email': 'blake@san-project.org'
+                    'name': 'Daniel Ari Friedman',
+                    'orcid': '0000-0001-6232-9096',
+                    'email': 'daniel@activeinference.institute'
                 },
                 'publication': {
-                    'doi': 'https://doi.org/10.5281/zenodo.1234567',
-                    'github_url': 'https://github.com/san-project/mhh',
+                    'doi': 'https://doi.org/10.5281/zenodo.17235138',
+                    'github_url': 'https://github.com/docxology',
                     'date': datetime.now().strftime('%Y-%m-%d')
                 },
                 'project': {
