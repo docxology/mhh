@@ -8,7 +8,9 @@ dependencies = [
     "Markdown>=3.4.1",
     "Pygments>=2.15.1",
     "PyYAML>=6.0",
-    "WeasyPrint>=66.0",
+    # Kept on the 66.x line: the committed san_complete.pdf was produced by
+    # WeasyPrint 66, and 70 renders measurably different output from it.
+    "WeasyPrint>=66.0,<67.0",
 ]
 
 [build-system]
