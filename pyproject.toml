@@ -5,9 +5,10 @@ description = "Synthesis of Agent and Niche - Creative speculative writing proje
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
-    "Markdown==3.4.1",
+    "Markdown>=3.4.1",
+    "Pygments>=2.15.1",
+    "PyYAML>=6.0",
     "WeasyPrint>=66.0",
-    "Pygments==2.15.1",
 ]
 
 [build-system]

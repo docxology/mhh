@@ -4,19 +4,18 @@ SAN Render Module
 Combines numbered poem sections with corresponding SAN modules
 """
 
-import os
-import re
 import yaml
 from pathlib import Path
-from typing import Dict, List
 import markdown
 from datetime import datetime
 
 try:
-    from weasyprint import HTML, CSS
+    from weasyprint import HTML
     from weasyprint.text.fonts import FontConfiguration
     WEASYPRINT_AVAILABLE = True
-except ImportError:
+except (ImportError, OSError):
+    # OSError: WeasyPrint's Pango/Cairo system libraries are missing.
+    # Markdown rendering does not need them, so degrade instead of failing.
     WEASYPRINT_AVAILABLE = False
 
 class SANRenderer:
@@ -200,7 +199,7 @@ class SANRenderer:
             high_quality: If True, use 300 DPI resolution for print quality (default: True)
         """
         if not WEASYPRINT_AVAILABLE:
-            raise ImportError("WeasyPrint is required for PDF rendering. Install with: pip install weasyprint")
+            raise ImportError("WeasyPrint is required for PDF rendering. Install project dependencies with: uv sync")
 
         # Get HTML content directly
         html_content = self.create_html_content()

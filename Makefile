@@ -21,7 +21,4 @@ render-md:
 	uv run python3 src/render.py --format md
 
 clean:
-	rm -f *.pdf *.md
-
-# Quick render (assumes dependencies are installed)
-quick: render
+	rm -f san_complete.pdf san_complete.md
