@@ -3,7 +3,7 @@ name = "san"
 version = "0.1.0"
 description = "Synthesis of Agent and Niche - Creative speculative writing project"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 dependencies = [
     "Markdown>=3.4.1",
     "Pygments>=2.15.1",
