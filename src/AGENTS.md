@@ -14,8 +14,13 @@
   `ImportError` and `OSError` (its Pango/Cairo system libraries), sets `WEASYPRINT_AVAILABLE`, and lets the
   Markdown path continue. So "no PDF came out" can be a missing system library rather than a defect in this
   file, and `make render-md` is the check that tells the two apart.
-- **The outputs are not committed.** `san_complete.pdf` and `san_complete.md` are build products: the
-  repository ships the sources and this renderer. Never stage one, and never hand-edit one.
+- **One output is committed and one is not, and the committed one is deleted by `make clean`.**
+  `san_complete.pdf` is tracked — it is the deliverable this repository exists to produce, and a render that
+  changes it is the change under review. `san_complete.md` is generated and untracked. Because `make clean`
+  removes both, **a clean run leaves ` D san_complete.pdf` in `git status`**: restore it with
+  `git checkout -- san_complete.pdf` instead of committing the deletion, and never hand-edit the PDF.
+- `uv.lock` is tracked too, so a `uv run` that re-resolves rewrites it; restore it unless the change really
+  is about dependencies.
 - There is no test suite and no CI, so the loop is `make install`, `make render` or `make render-md`, read the
   result, `make clean`. An edit here is checked by a render somebody read, and a report should name the
   format that was rendered.
