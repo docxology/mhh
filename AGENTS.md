@@ -45,3 +45,7 @@ release, decided deliberately, with the new PDF committed and the pin's comment 
 
 Basis: written 2026-11-02 against commit `c4240e3`, from the file listing, `README.md`,
 `ABSTRACT.md`, `config.yaml`, `Makefile`, `pyproject.toml` and `src/render.py`. Nothing was rendered.
+
+## Documentation entry
+
+Use the [documentation index](docs/README.md). The [manuscript guide](docs/manuscript/README.md) records the edition scope.
