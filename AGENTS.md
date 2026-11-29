@@ -21,7 +21,7 @@ numbered Markdown sources. The published version is at <https://doi.org/10.5281/
 - `make install` (`uv sync`), `make render` (→ `san_complete.pdf`), `make render-md`
   (→ `san_complete.md`), `make clean`. That is the whole loop: there is no test suite and no CI
   (`.github/` holds `dependabot.yml` only), so **the check is looking at the rendered output**.
-- Python 3.9+ and `uv` are required. PDF output additionally needs the **Pango/Cairo system
+- Python 3.11+ and `uv` are required, as declared in `pyproject.toml`. PDF output needs the **Pango/Cairo system
   libraries** that WeasyPrint uses; the renderer imports WeasyPrint defensively and degrades to
   Markdown-only when they are missing (`WEASYPRINT_AVAILABLE` is `False`), so *a successful
   Markdown render does not mean the PDF path works*.
