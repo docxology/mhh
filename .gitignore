@@ -6,4 +6,5 @@ __pycache__/
 .pytest_cache/
 
 # Renderer output
+build/
 san_complete.md

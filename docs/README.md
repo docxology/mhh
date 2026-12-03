@@ -1,7 +1,11 @@
-# mhh documentation
+# MHH documentation
 
-Assembly, verification and release routing for the paired Blake and module edition.
+The project pairs ten *Synthesis of Agent and Niche* modules with ten sections of William Blake’s *The Marriage of Heaven and Hell*. The landscape PDF places the modules on the left and the Blake text on the right. The Markdown edition presents each pair in sequence.
 
-- [Repository overview](overview.md)
-- [Manuscript](manuscript/README.md)
-- [Repository guidance](../AGENTS.md)
+| Task | Guide |
+| --- | --- |
+| Read the paired work | [Reading guide](manuscript/reading-guide.md) · [Published v2](https://doi.org/10.5281/zenodo.17243488) |
+| Find sources, install dependencies, and run the build | [Repository overview](overview.md) |
+| Verify a fresh manuscript candidate | [Rendering and verification](manuscript/README.md) |
+| Cite a published version or verify a retained file | [Provenance and citation](provenance.md) · [Citation metadata](../CITATION.cff) |
+| Change repository sources | [Repository guidance](../AGENTS.md) |

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite the Zenodo v2 record when referring to the published paired edition."
+title: "Synthesis of Agent and Niche: The Marriage of Heaven and Hell"
+type: software
+authors:
+  - family-names: Friedman
+    given-names: Daniel Ari
+    orcid: "https://orcid.org/0000-0001-6232-9096"
+repository-code: "https://github.com/docxology/mhh"
+preferred-citation:
+  type: report
+  title: "Synthesis of Agent and Niche"
+  authors:
+    - family-names: Friedman
+      given-names: Daniel Ari
+      orcid: "https://orcid.org/0000-0001-6232-9096"
+  doi: "10.5281/zenodo.17243488"
+  date-released: "2025-10-01"
+  version: "2"

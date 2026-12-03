@@ -4,10 +4,12 @@ SAN Render Module
 Combines numbered poem sections with corresponding SAN modules
 """
 
-import yaml
+from datetime import date
+from html import escape
 from pathlib import Path
+
 import markdown
-from datetime import datetime
+import yaml
 
 try:
     from weasyprint import HTML
@@ -19,13 +21,11 @@ except (ImportError, OSError):
     WEASYPRINT_AVAILABLE = False
 
 class SANRenderer:
-    def __init__(self, project_root: Path = None):
-        if project_root is None:
-            project_root = Path(__file__).parent.parent
-
-        self.project_root = project_root
-        self.mhh_dir = project_root / "mhh"
-        self.san_dir = project_root / "san"
+    def __init__(self, project_root: Path | str | None = None):
+        default_root = Path(__file__).resolve().parent.parent
+        self.project_root = Path(project_root) if project_root is not None else default_root
+        self.mhh_dir = self.project_root / "mhh"
+        self.san_dir = self.project_root / "san"
 
         # Load configuration
         self.config = self.load_config()
@@ -45,98 +45,125 @@ class SANRenderer:
         }
 
     def load_config(self) -> dict:
-        """Load configuration from config.yaml file."""
+        """Load and validate the edition's front matter."""
         config_file = self.project_root / "config.yaml"
-        if config_file.exists():
-            with open(config_file, 'r', encoding='utf-8') as f:
-                return yaml.safe_load(f)
-        else:
-            # Return default config (mirrors config.yaml) if file doesn't exist
-            return {
-                'author': {
-                    'name': 'Daniel Ari Friedman',
-                    'orcid': '0000-0001-6232-9096',
-                    'email': 'daniel@activeinference.institute'
-                },
-                'publication': {
-                    'doi': 'https://doi.org/10.5281/zenodo.17235138',
-                    'github_url': 'https://github.com/docxology',
-                    'date': datetime.now().strftime('%Y-%m-%d')
-                },
-                'project': {
-                    'title': 'Synthesis of Agent and Niche: The Marriage of Heaven and Hell',
-                    'subtitle': 'A Dialogue Between William Blake\'s Vision and Contemporary Ecological Psychology'
-                }
-            }
+        try:
+            config = yaml.safe_load(config_file.read_text(encoding="utf-8"))
+        except FileNotFoundError as error:
+            raise ValueError(f"Missing edition configuration: {config_file}") from error
+        except yaml.YAMLError as error:
+            raise ValueError(f"Invalid YAML in {config_file}: {error}") from error
+        if not isinstance(config, dict):
+            raise ValueError(f"Expected a configuration mapping in {config_file}")
+
+        required = {
+            "project": ("title", "subtitle"),
+            "author": ("name", "orcid", "email"),
+            "publication": ("github_url", "date"),
+        }
+        for group, fields in required.items():
+            section = config.get(group)
+            if not isinstance(section, dict):
+                raise ValueError(f"Expected {group} mapping in {config_file}")
+            for field in fields:
+                value = section.get(field)
+                if field == "date" and isinstance(value, date):
+                    section[field] = value.isoformat()
+                elif not isinstance(value, str) or not value.strip():
+                    raise ValueError(f"Expected nonempty {group}.{field} in {config_file}")
+
+        optional = {"project": ("edition", "status"), "publication": ("related_doi", "doi")}
+        for group, fields in optional.items():
+            for field in fields:
+                value = config[group].get(field)
+                if value is not None and (not isinstance(value, str) or not value.strip()):
+                    raise ValueError(f"Expected nonempty {group}.{field} in {config_file}")
+        return config
 
     def load_mhh_section(self, section_num: str) -> str:
         """Load a numbered MHH poem section."""
-        section_file = self.mhh_dir / f"{section_num}_{self.section_mapping[section_num]}.md"
-        if section_file.exists():
-            with open(section_file, 'r', encoding='utf-8') as f:
-                return f.read()
-        return ""
+        return self.load_numbered_source(self.mhh_dir, section_num)
 
     def load_san_module(self, section_num: str) -> str:
         """Load a SAN module."""
-        module_file = self.san_dir / f"{section_num}_{self.section_mapping[section_num]}.md"
-        if module_file.exists():
-            with open(module_file, 'r', encoding='utf-8') as f:
-                return f.read()
-        return ""
+        return self.load_numbered_source(self.san_dir, section_num)
+
+    def load_numbered_source(self, directory: Path, section_num: str) -> str:
+        source = directory / f"{section_num}_{self.section_mapping[section_num]}.md"
+        try:
+            content = source.read_text(encoding="utf-8")
+        except FileNotFoundError as error:
+            raise ValueError(f"Missing numbered source: {source}") from error
+        if not content.strip():
+            raise ValueError(f"Blank numbered source: {source}")
+        return content
+
+    def paired_sections(self):
+        for section_num, module_name in self.section_mapping.items():
+            title = f"{section_num}: {module_name.replace('_', ' ').title()}"
+            yield title, self.load_san_module(section_num), self.load_mhh_section(section_num)
+
+    def front_matter(self):
+        author = self.config["author"]
+        publication = self.config["publication"]
+        orcid = author["orcid"]
+        orcid_url = orcid if orcid.startswith("https://orcid.org/") else f"https://orcid.org/{orcid}"
+        fields = [
+            ("Author", author["name"], None),
+            ("ORCID", orcid, orcid_url),
+            ("Email", author["email"], f"mailto:{author['email']}"),
+            ("GitHub", publication["github_url"], publication["github_url"]),
+        ]
+        related_doi = publication.get("related_doi", publication.get("doi"))
+        if related_doi:
+            target = related_doi if related_doi.startswith("https://doi.org/") else f"https://doi.org/{related_doi}"
+            fields.append(("Published reference", related_doi, target))
+            fields.append(("Published reference date", publication["date"], None))
+        else:
+            fields.append(("Date", publication["date"], None))
+        return fields
 
     def create_html_content(self) -> str:
         """Create the HTML content directly."""
-        html_parts = []
-
-        # Title and introduction
-        html_parts.append('<h1>Synthesis of Agent and Niche</h1>')
-        html_parts.append('<h2>The Marriage of Heaven and Hell</h2>')
-        html_parts.append('<p class="subtitle"><em>A dialogue between William Blake\'s revolutionary vision and esoteric ecological psychology</em></p>')
-        html_parts.append('<p class="epistemic-status"><em>Epistemic status: Definitely Speculative & Claude 4.5-pilled</em></p>')
+        project = self.config["project"]
+        html_parts = [
+            f'<h1 class="document-title">{escape(project["title"])}</h1>',
+            f'<p class="subtitle">{escape(project["subtitle"])}</p>',
+        ]
+        if project.get("edition"):
+            html_parts.append(f'<p class="edition">{escape(project["edition"])}</p>')
+        status = project.get("status") or "Speculative comparative reading."
+        html_parts.append(f'<p class="epistemic-status">{escape(status)}</p>')
 
         # Front matter - placed after title to appear on page 1 below the title block
         html_parts.append('<div class="front-matter">')
         html_parts.append('<div class="front-matter-content">')
-        html_parts.append(f'<p class="author"><strong>Author:</strong> {self.config["author"]["name"]}</p>')
-        html_parts.append(f'<p class="orcid"><strong>ORCID:</strong> <a href="{self.config["author"]["orcid"]}">{self.config["author"]["orcid"]}</a></p>')
-        html_parts.append(f'<p class="email"><strong>Email:</strong> <a href="mailto:{self.config["author"]["email"]}">{self.config["author"]["email"]}</a></p>')
-        html_parts.append(f'<p class="doi"><strong>DOI:</strong> <a href="{self.config["publication"]["doi"]}">{self.config["publication"]["doi"]}</a></p>')
-        html_parts.append(f'<p class="github"><strong>GitHub:</strong> <a href="{self.config["publication"]["github_url"]}">{self.config["publication"]["github_url"]}</a></p>')
-        html_parts.append(f'<p class="date"><strong>Date:</strong> {self.config["publication"]["date"]}</p>')
+        for label, value, href in self.front_matter():
+            content = escape(value)
+            if href:
+                content = f'<a href="{escape(href)}">{content}</a>'
+            html_parts.append(f'<p><strong>{label}:</strong> {content}</p>')
         html_parts.append('</div>')
         html_parts.append('</div>')
 
         # Process each section
-        for section_num, module_name in self.section_mapping.items():
-            san_content = self.load_san_module(section_num)
-            mhh_content = self.load_mhh_section(section_num)
-
-            section_title = f"{section_num}: {module_name.replace('_', ' ').title()}"
-            html_parts.append(f'<hr><h2 class="section-title">{section_title}</h2>')
+        for section_title, san_content, mhh_content in self.paired_sections():
+            html_parts.append(f'<h2 class="section-title">{section_title}</h2>')
 
             html_parts.append('<table class="section-container">')
             html_parts.append('<tr>')
 
             # SAN Column (Left)
             html_parts.append('<td class="san-column">')
-            html_parts.append('<h3>Synthesis of Agent & Niche</h3>')
-
-            if san_content:
-                # Process SAN content as markdown and clean it up
-                san_html = self.process_content_for_pdf(san_content, is_san_content=True)
-                html_parts.append(san_html)
+            html_parts.append('<h3 class="column-title">Synthesis of Agent &amp; Niche</h3>')
+            html_parts.append(self.process_content_for_pdf(san_content, is_san_content=True))
 
             html_parts.append('</td>')  # End SAN column
 
             # MHH Column (Right)
             html_parts.append('<td class="mhh-column">')
-            html_parts.append('<h3>Marriage of Heaven & Hell</h3>')
-
-            if mhh_content:
-                # Process MHH content as markdown and clean it up
-                mhh_html = self.process_content_for_pdf(mhh_content, is_san_content=False)
-                html_parts.append(mhh_html)
+            html_parts.append('<h3 class="column-title">Marriage of Heaven &amp; Hell</h3>')
+            html_parts.append(self.process_content_for_pdf(mhh_content))
 
             html_parts.append('</td>')  # End MHH column
             html_parts.append('</tr>')
@@ -145,51 +172,13 @@ class SANRenderer:
         return '\n'.join(html_parts)
 
     def process_content_for_pdf(self, content: str, is_san_content: bool = False) -> str:
-        """Process markdown content for PDF rendering."""
-        # Clean up markdown headers that would show as literal # symbols
-        lines = content.split('\n')
-        cleaned_lines = []
-
-        # Key quotes list removed - no highlighting needed
-
-        for i, line in enumerate(lines):
-            # Remove markdown headers (#) and convert to clean text
-            if line.startswith('# '):
-                line = f'<strong>{line[2:].strip()}</strong>'
-            elif line.startswith('## '):
-                line = f'<em>{line[3:].strip()}</em>'
-            elif line.startswith('### '):
-                line = f'<strong>{line[4:].strip()}</strong>'
-            elif line.startswith('> '):
-                line = f'<blockquote>{line[2:].strip()}</blockquote>'
-            elif line.strip() == '---':
-                continue  # Remove horizontal rules
-            elif line.strip() == '':
-                line = '</p><p>'  # Convert empty lines to paragraph breaks
-            elif line.startswith('*') and line.endswith('*'):
-                line = f'<em>{line[1:-1]}</em>'
-            elif line.startswith('**') and line.endswith('**'):
-                line = f'<strong>{line[2:-2]}</strong>'
-            elif line.startswith('_') and line.endswith('_'):
-                line = f'<em>{line[1:-1]}</em>'
-            elif line.startswith('__') and line.endswith('__'):
-                line = f'<strong>{line[2:-2]}</strong>'
-            else:
-                # No highlighting applied
-                pass
-
-            if line and line != '</p><p>':
-                cleaned_lines.append(line)
-
-        # Wrap in paragraph tags and convert to HTML
-        if cleaned_lines:
-            content = '<p>' + '</p><p>'.join(cleaned_lines) + '</p>'
-            # Convert to proper HTML using markdown
-            content = markdown.markdown(content, extensions=['extra'])
-        else:
-            content = '<p></p>'
-
-        return content
+        """Render Markdown blocks and keep each verse line in the poem column."""
+        extensions = ["extra"] if is_san_content else ["extra", "nl2br"]
+        converter = markdown.Markdown(extensions=extensions)
+        # Literal HTML must not alter the markup around the paired sections.
+        converter.preprocessors.deregister("html_block")
+        converter.inlinePatterns.deregister("html")
+        return converter.convert(content)
 
     def render_pdf(self, output_file: str = "san_complete.pdf", high_quality: bool = True):
         """Render the combined content to PDF with enhanced quality settings.
@@ -199,24 +188,28 @@ class SANRenderer:
             high_quality: If True, use 300 DPI resolution for print quality (default: True)
         """
         if not WEASYPRINT_AVAILABLE:
-            raise ImportError("WeasyPrint is required for PDF rendering. Install project dependencies with: uv sync")
+            raise ImportError(
+                "PDF rendering requires WeasyPrint and its Pango/Cairo libraries. "
+                "Install the system libraries and run uv sync, or use --format md."
+            )
 
         # Get HTML content directly
         html_content = self.create_html_content()
 
         # Add HTML wrapper with styling
+        title = escape(self.config["project"]["title"])
+        author = escape(self.config["author"]["name"])
         full_html = f"""
         <!DOCTYPE html>
-        <html>
+        <html lang="en">
         <head>
             <meta charset="utf-8">
-            <title>Synthesis of Agent and Niche</title>
+            <meta name="author" content="{author}">
+            <title>{title}</title>
             <style>
-                @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Crimson+Text:ital@0;1&display=swap');
-                
                 body {{
-                    font-family: 'Cormorant Garamond', 'Crimson Text', 'Palatino', 'Book Antiqua', serif;
-                    line-height: 1.7;
+                    font-family: 'Cormorant Garamond', 'Crimson Text', 'Noto Serif', 'DejaVu Serif', serif;
+                    line-height: 1.62;
                     margin: 1cm;
                     color: #1a1a1a;
                     font-size: 12pt;
@@ -235,7 +228,7 @@ class SANRenderer:
                     letter-spacing: 0.5pt;
                 }}
 
-                .epistemic-status {{
+                .edition, .epistemic-status {{
                     font-size: 12pt;
                     color: #777;
                     margin-bottom: 1.5em;
@@ -277,12 +270,9 @@ class SANRenderer:
                     text-decoration: underline;
                 }}
 
-                .author, .orcid, .email, .doi, .github, .date {{
-                    font-family: 'Crimson Text', serif;
-                }}
-
-                h1 {{
-                    font-size: 36pt;
+                .document-title {{
+                    font-size: 31pt;
+                    line-height: 1.3;
                     color: #1a1a1a;
                     text-align: center;
                     margin-top: 0;
@@ -366,7 +356,6 @@ class SANRenderer:
                     margin: 0.5em 0 2em 0;
                     border: 1px solid #ccc;
                     border-collapse: collapse;
-                    page-break-inside: avoid;
                     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
                 }}
 
@@ -376,12 +365,24 @@ class SANRenderer:
                     width: 50%;
                 }}
 
+                .section-container td h1, .section-container td h2,
+                .section-container td h3, .section-container td h4 {{
+                    font-size: 12pt;
+                    line-height: 1.4;
+                    margin: 0.9em 0 0.45em;
+                    page-break-after: avoid;
+                }}
+
+                .section-container td h1, .section-container td h2 {{
+                    font-size: 13pt;
+                }}
+
                 .san-column {{
                     background: linear-gradient(135deg, #f8f9fa 0%, #f0f2f5 100%);
                     border-right: 2px dashed #000000;
                 }}
 
-                .san-column h3 {{
+                .san-column .column-title {{
                     color: #1a1a1a;
                     border-bottom: 2px solid #2d7a8a;
                     padding-bottom: 0.5em;
@@ -397,7 +398,7 @@ class SANRenderer:
                     background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
                 }}
 
-                .mhh-column h3 {{
+                .mhh-column .column-title {{
                     color: #1a1a1a;
                     border-bottom: 2px solid #b8860b;
                     padding-bottom: 0.5em;
@@ -412,7 +413,7 @@ class SANRenderer:
                 /* Enhanced poetry formatting for MHH column */
                 .mhh-column p {{
                     margin-bottom: 0.7em;
-                    line-height: 1.6;
+                    line-height: 1.55;
                 }}
 
                 .mhh-column em {{
@@ -439,11 +440,7 @@ class SANRenderer:
                         background: white;
                     }}
                     .section-container {{
-                        break-inside: avoid;
                         box-shadow: none;
-                    }}
-                    .san-column, .mhh-column {{
-                        page-break-inside: avoid;
                     }}
                     
                     /* Enhanced print quality */
@@ -480,51 +477,33 @@ class SANRenderer:
 
     def render_markdown(self, output_file: str = "san_complete.md"):
         """Render the combined content to a single markdown file."""
-        # For markdown, we'll create a readable text version
-        combined_parts = []
+        project = self.config["project"]
+        status = project.get("status") or "Speculative comparative reading."
+        combined_parts = [f"# {project['title']}", project["subtitle"]]
+        if project.get("edition"):
+            combined_parts.append(project["edition"])
+        combined_parts.append(status)
 
-        # Title and introduction
-        combined_parts.append("# Synthesis of Agent and Niche")
-        combined_parts.append("## The Marriage of Heaven and Hell")
-        combined_parts.append("")
-        combined_parts.append("*A dialogue between William Blake's vision and contemporary ecological psychology*")
-        combined_parts.append("")
-        combined_parts.append("*Epistemic status: Definitely Speculative & Claude 4.5-pilled*")
-        combined_parts.append("")
+        for label, value, href in self.front_matter():
+            if href:
+                value = f"[{value}](<{href}>)"
+            combined_parts.append(f"**{label}:** {value}")
 
-        # Process each section
-        for section_num, module_name in self.section_mapping.items():
-            san_content = self.load_san_module(section_num)
-            mhh_content = self.load_mhh_section(section_num)
+        for title, san_content, mhh_content in self.paired_sections():
+            combined_parts.extend([
+                "---",
+                f"## {title}",
+                "### Synthesis of Agent & Niche",
+                san_content.rstrip('\n'),
+                "### Original Poem Section",
+                mhh_content.rstrip('\n'),
+            ])
 
-            section_title = f"## {section_num}: {module_name.replace('_', ' ').title()}"
-            combined_parts.append("---")
-            combined_parts.append("")
-            combined_parts.append(section_title)
-            combined_parts.append("")
-
-            # SAN Column
-            combined_parts.append("### Synthesis of Agent & Niche")
-            combined_parts.append("")
-            if san_content:
-                combined_parts.append(san_content)
-            combined_parts.append("")
-
-            # MHH Column
-            combined_parts.append("### Original Poem Section")
-            combined_parts.append("")
-            if mhh_content:
-                combined_parts.append(mhh_content)
-            combined_parts.append("")
-
-        combined_content = '\n'.join(combined_parts)
-
-        with open(output_file, 'w', encoding='utf-8') as f:
-            f.write(combined_content)
+        Path(output_file).write_text('\n\n'.join(combined_parts) + '\n', encoding="utf-8")
 
         print(f"Markdown rendered successfully: {output_file}")
 
-def main():
+def main(argv=None):
     import argparse
 
     parser = argparse.ArgumentParser(description='Render SAN document')
@@ -532,21 +511,23 @@ def main():
                        help='Output file path (auto-generated if not specified)')
     parser.add_argument('--format', '-f', choices=['pdf', 'md'], default='pdf',
                        help='Output format')
-    parser.add_argument('--project-root', '-r', default=None,
+    parser.add_argument('--project-root', '-r', type=Path,
                        help='Project root directory')
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     # Set default output based on format
     if args.output is None:
         args.output = 'san_complete.pdf' if args.format == 'pdf' else 'san_complete.md'
 
-    renderer = SANRenderer(args.project_root)
-
-    if args.format == 'pdf':
-        renderer.render_pdf(args.output)
-    else:
-        renderer.render_markdown(args.output)
+    try:
+        renderer = SANRenderer(args.project_root)
+        if args.format == 'pdf':
+            renderer.render_pdf(args.output)
+        else:
+            renderer.render_markdown(args.output)
+    except (ImportError, OSError, ValueError) as error:
+        parser.exit(1, f"Render failed: {error}\n")
 
 if __name__ == "__main__":
     main()

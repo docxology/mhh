@@ -1,45 +1,40 @@
-# Synthesis of Agent and Niche: The Marriage of Heaven and Hell
+# Repository overview
 
-A dialogue between contemporary ecological psychology and William Blake's *The Marriage of Heaven and Hell*, rendered as a dual-column document: SAN modules on the left, the source poem on the right. See [ABSTRACT.md](../ABSTRACT.md) for the full abstract.
-
-Published version: <https://doi.org/10.5281/zenodo.17235138>
+*Synthesis of Agent and Niche: The Marriage of Heaven and Hell* sets a speculative contemporary commentary alongside Blake’s work. The pairing makes it possible to consult a section of the poem while reading the corresponding interpretation. [Abstract](../ABSTRACT.md) · [Reading guide](manuscript/reading-guide.md)
 
 ## Layout
 
-| Path | Contents |
+| Path | Purpose |
 | --- | --- |
-| `config.yaml` | Front matter (author, ORCID, DOI, date) used by the renderer |
-| `mhh/` | Numbered source poem sections |
-| `san/` | Numbered "Synthesis of Agent and Niche" modules |
-| `src/render.py` | Renderer: pairs both columns and emits PDF or Markdown |
-| `san_complete.pdf` | Rendered document (build output) |
-| `SAN_DAF_10-01-2025.pdf` | Dated release PDF |
+| [`mhh/`](../mhh/) | Ten numbered Blake texts, from Argument to Chorus. |
+| [`san/`](../san/) | Ten corresponding *Synthesis of Agent and Niche* modules. |
+| [`config.yaml`](../config.yaml) | Front matter and the related published edition. |
+| [`src/render.py`](../src/render.py) | Native Markdown and WeasyPrint PDF renderer. |
+| [`Makefile`](../Makefile) | Local build, checking, and cleanup commands. |
+| [`SAN_DAF_10-01-2025.pdf`](../SAN_DAF_10-01-2025.pdf) and [`san_complete.pdf`](../san_complete.pdf) | Byte-identical retained copies of the v2 deposit. |
+| `build/` | Default destination for newly generated review outputs. |
 
 ## Install
 
-Requires Python 3.11 or later, as declared in [pyproject.toml](../pyproject.toml), and
-[uv](https://docs.astral.sh/uv/). PDF output also needs WeasyPrint and its
-Pango/Cairo system libraries.
+Use Python 3.15 as selected by [`.python-version`](../.python-version). The [project metadata](../pyproject.toml) declares Python 3.11 and later. Install the locked dependencies with [uv](https://docs.astral.sh/uv/).
 
-```bash
-make install    # uv sync
+```sh
+uv sync --locked --no-install-project
 ```
+
+The PDF path also needs WeasyPrint’s native libraries and local fonts. [Font and rendering setup](manuscript/README.md#install-the-rendering-environment)
 
 ## Render
 
-```bash
-make render     # -> san_complete.pdf
-make render-md  # -> san_complete.md
-make clean      # remove the generated files above
+From the repository root:
+
+```sh
+make render-md
+make render
 ```
+
+The results are `build/san_complete.md` and `build/san_complete.pdf`. Use `BUILD_DIR` to choose a fresh destination for a particular review. `make clean` removes the generated files under the selected build directory.
 
 ## Verify
 
-There is no test suite. Check Markdown assembly with the following command.
-
-```bash
-uv run python3 src/render.py --format md --output /tmp/san_check.md
-```
-
-This smoke check exercises Markdown assembly without the PDF system libraries.
-Verify PDF generation and page layout with the WeasyPrint runtime.
+Run `make check` for the local source and assembly gate. Use the [manuscript guide](manuscript/README.md) to inspect the two output formats and record layout and runtime evidence for a candidate. Use the [provenance guide](provenance.md) to verify the retained files against the published v2 edition.
