@@ -1,0 +1,5 @@
+# Edition provenance {#sec:provenance}
+
+Zenodo’s October 1, 2025 v2 deposit is the archival reference for the landscape edition [@friedman2025]. The repository retains that PDF under [two filenames](https://github.com/docxology/mhh/blob/3c971b83c044b1c596fee030f4ecff8d5bc15006/docs/provenance.md#verify-the-retained-v2). The earlier DOI and September 30 date printed on the retained PDF’s first page are part of its historical front matter. The October 1 deposit record establishes the identity of the retained file.
+
+The companion draws on the [ten Blake passages](https://github.com/docxology/mhh/tree/3c971b83c044b1c596fee030f4ecff8d5bc15006/mhh) and the [ten Friedman modules](https://github.com/docxology/mhh/tree/3c971b83c044b1c596fee030f4ecff8d5bc15006/san). Its PDF and HTML are source-rendered reading aids. For the visual relationship between the two texts, use the landscape edition. The repository’s [reproduction guide](https://github.com/docxology/mhh/blob/3c971b83c044b1c596fee030f4ecff8d5bc15006/docs/manuscript/README.md) documents how to build and inspect the native two-column edition.

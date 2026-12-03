@@ -1,0 +1,3 @@
+# Abstract {#sec:abstract}
+
+*Synthesis of Agent and Niche* puts Daniel Ari Friedman’s speculative commentary alongside ten passages transcribed from William Blake’s *The Marriage of Heaven and Hell*. This reading companion traces that sequence, from attraction and repulsion in the *Argument* through the blessing of living things in the *Chorus*. Each entry connects a detail of Blake’s text to a specific move in the corresponding commentary and links to both source files. The native landscape edition supplies the parallel columns. The companion gives readers a sequential route for close reading in PDF and HTML.
