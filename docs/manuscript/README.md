@@ -42,7 +42,7 @@ The exported controls stabilize repeated font subsetting and PDF generation in t
 1. Check that the Markdown contains each numbered pair 01–10 in order. Read the module and poem headings, including the ending Song of Liberty and Chorus.
 2. Inspect the PDF’s page count, landscape geometry, and embedded fonts. Extract its text, then compare it with the assembled Markdown and the retained edition. Record the text-normalization rules used in the comparison. The retained v2 baseline is 46 landscape A4 pages.
 3. Inspect the whole candidate. Pay particular attention to the front matter, pair transitions, long paragraphs, typography, and the final Chorus. Record actual differences to the baseline along with the exact source revision and artifact hashes.
-4. Verify the retained copies against the published digest. Qualification of a candidate is a local review result. Any later use of the Docxology Template should demonstrate that the paired reading order, column alignment and provenance survive in its PDF and web editions.
+4. Verify the retained copies against the published digest. Qualification of a candidate is a local review result. The Template companion below follows the same sequence of pairs and links to the parallel-column edition for column comparison.
 
 ```sh
 git rev-parse HEAD
@@ -52,3 +52,32 @@ pdftotext -layout "$edition/san_complete.pdf" "$edition/san_complete.txt"
 ```
 
 [Verify published files](../provenance.md#verify-the-retained-v2) · [Documentation index](../README.md)
+
+## Build the Template reading companion
+
+The sequential companion gives readers a close reading of all ten pairs, with a link to each Blake passage and its matching Friedman module. Browse the [companion sections](reader/README.md) or start with [How to read the edition](reader/01_edition.md). The [published PDF](https://doi.org/10.5281/zenodo.17243488) and the native render above present the facing columns.
+
+Use [Docxology Template at `87704fe`](https://github.com/docxology/template/commit/87704feae0a4490ef7dad9c931d268e8c30273c2) with CPython 3.14.10 and its documented Pandoc, pandoc-crossref, and XeLaTeX toolchain. This is a separate environment from the native renderer’s Python 3.15. From the root of a committed MHH checkout, set `TEMPLATE_DIR` to a dedicated Template checkout and run:
+
+```sh
+(
+  set -eu
+  template_dir=$(cd "${TEMPLATE_DIR:?Set TEMPLATE_DIR to a Template checkout}" && pwd)
+  git -C "$template_dir" switch --detach 87704feae0a4490ef7dad9c931d268e8c30273c2
+  mkdir -p "$template_dir/projects/working"
+  project_dir=$(mktemp -d "$template_dir/projects/working/mhh-XXXXXXXX")
+  git worktree add --detach "$project_dir" HEAD
+
+  export SOURCE_DATE_EPOCH
+  SOURCE_DATE_EPOCH=$(git show -s --format=%ct HEAD)
+  export TEMPLATE_DETERMINISTIC=1 TEMPLATE_SKIP_LINK_SYNC=1
+  cd "$template_dir"
+  uv sync --locked --python 3.14.10
+  project="working/${project_dir##*/}"
+  uv run --offline --no-sync python scripts/pipeline/stage_03_render.py --project "$project"
+  uv run --offline --no-sync python scripts/pipeline/stage_04_validate.py --project "$project"
+  printf 'Output directory\n%s\n' "$project_dir/output"
+)
+```
+
+Open the combined PDF under `output/pdf/` and the HTML at `output/web/index.html`. Verify the sequence from Argument to Chorus, the bibliography, and the twenty links to paired source files. Use the dated archival PDF when citing the 2025 deposit.

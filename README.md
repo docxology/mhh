@@ -16,3 +16,5 @@ make render
 ```
 
 The renderer assembles each pair from matching numbered files in [`mhh/`](mhh) and [`san/`](san). The build guide explains how to set up the fonts and check a fresh PDF against the preserved edition. [Abstract](ABSTRACT.md) · [Build and provenance](docs/manuscript/README.md) · [Reading guide](docs/manuscript/reading-guide.md) · [Documentation](docs/README.md)
+
+**Read the source companion.** Follow the ten pairs in order, then open each Blake passage and Friedman module from the close-reading notes. [Companion sections](docs/manuscript/reader/README.md) · [Build PDF and HTML](docs/manuscript/README.md#build-the-template-reading-companion)
