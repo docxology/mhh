@@ -8,3 +8,6 @@ __pycache__/
 # Renderer output
 build/
 san_complete.md
+
+# Docxology Template output
+output/
