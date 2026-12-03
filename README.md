@@ -1,10 +1,18 @@
 # Synthesis of Agent and Niche: The Marriage of Heaven and Hell
 
-Assembly, verification and release routing for the paired Blake and module edition. [Documentation](docs/README.md)
+Daniel Ari Friedman pairs ten passages from William Blake’s *The Marriage of Heaven and Hell* with ten contemporary commentaries on agency, embodiment, and the relation between an organism and its surroundings. The landscape PDF places the commentary on the left and Blake’s text on the right.
 
-[Open the guide](docs/overview.md)
+**Read the published edition.** Zenodo published the paired edition as *Synthesis of Agent and Niche*, version 2, on October 1, 2025. The dated PDF in this repository is byte-for-byte identical to that deposit. [Zenodo v2](https://doi.org/10.5281/zenodo.17243488) · [PDF](SAN_DAF_10-01-2025.pdf) · [Citation](CITATION.cff)
 
-<a id="layout"></a>
-<a id="install"></a>
-<a id="render"></a>
-<a id="verify"></a>
+## Build from source
+
+Install Python and `uv`, then run the commands below from the repository root. The PDF route also needs the WeasyPrint system libraries and two local font families. Verification output goes under `build/`.
+
+```sh
+make install
+make check
+make render-md
+make render
+```
+
+The renderer assembles each pair from matching numbered files in [`mhh/`](mhh) and [`san/`](san). The build guide explains how to set up the fonts and check a fresh PDF against the preserved edition. [Abstract](ABSTRACT.md) · [Build and provenance](docs/manuscript/README.md) · [Reading guide](docs/manuscript/reading-guide.md) · [Documentation](docs/README.md)

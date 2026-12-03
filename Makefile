@@ -1,24 +1,32 @@
-.PHONY: install render render-md clean help
+.PHONY: install check render render-md clean help
 
-# Default target
+BUILD_DIR ?= build
+RUN = uv run --no-sync python
+
+ifeq ($(realpath $(BUILD_DIR)),$(CURDIR))
+$(error BUILD_DIR must differ from the repository root to protect the retained PDF)
+endif
+
 help:
-	@echo "Synthesis of Agent and Niche (SAN) - Document Rendering"
-	@echo ""
-	@echo "Available targets:"
-	@echo "  install     Install Python dependencies with uv"
-	@echo "  render      Render the complete SAN document to PDF"
-	@echo "  render-md   Render the complete SAN document to Markdown"
-	@echo "  clean       Remove generated files"
-	@echo "  help        Show this help message"
+	@echo "install    Install locked dependencies"
+	@echo "check      Verify source pairing and rendering behavior"
+	@echo "render     Write $(BUILD_DIR)/san_complete.pdf"
+	@echo "render-md  Write $(BUILD_DIR)/san_complete.md"
+	@echo "clean      Remove the generated PDF and Markdown"
 
 install:
-	uv sync
+	uv sync --locked --no-install-project
 
-render:
-	uv run python3 src/render.py --format pdf --output san_complete.pdf
+check: install
+	$(RUN) -m unittest discover -s tests -v
 
-render-md:
-	uv run python3 src/render.py --format md
+render: install
+	mkdir -p "$(BUILD_DIR)"
+	$(RUN) src/render.py --format pdf --output "$(BUILD_DIR)/san_complete.pdf"
+
+render-md: install
+	mkdir -p "$(BUILD_DIR)"
+	$(RUN) src/render.py --format md --output "$(BUILD_DIR)/san_complete.md"
 
 clean:
-	rm -f san_complete.pdf san_complete.md
+	rm -f "$(BUILD_DIR)/san_complete.pdf" "$(BUILD_DIR)/san_complete.md"
