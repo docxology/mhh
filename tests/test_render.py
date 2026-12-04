@@ -129,6 +129,15 @@ class RenderTests(unittest.TestCase):
         self.assertIn("## 10: Chorus", output)
         self.assertIn("mhh 10", output)
 
+    def test_default_pdf_path_preserves_retained_edition(self):
+        retained = self.root / "san_complete.pdf"
+        retained.write_bytes(b"retained")
+        with patch.object(render.SANRenderer, "render_pdf") as write_pdf:
+            render.main(["--project-root", str(self.root)])
+        write_pdf.assert_called_once_with(self.root / "build" / "san_complete.pdf")
+        self.assertTrue((self.root / "build").is_dir())
+        self.assertEqual(retained.read_bytes(), b"retained")
+
     def test_missing_weasyprint_fails_pdf_but_allows_markdown(self):
         output = self.root / "edition.pdf"
         stderr = io.StringIO()
