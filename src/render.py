@@ -516,12 +516,14 @@ def main(argv=None):
 
     args = parser.parse_args(argv)
 
-    # Set default output based on format
-    if args.output is None:
-        args.output = 'san_complete.pdf' if args.format == 'pdf' else 'san_complete.md'
-
     try:
         renderer = SANRenderer(args.project_root)
+        if args.output is None and args.format == "md":
+            args.output = "san_complete.md"
+        if args.output is None:
+            directory = renderer.project_root / 'build'
+            directory.mkdir(exist_ok=True)
+            args.output = directory / f'san_complete.{args.format}'
         if args.format == 'pdf':
             renderer.render_pdf(args.output)
         else:
