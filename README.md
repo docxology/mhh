@@ -6,7 +6,7 @@ Daniel Ari Friedman pairs ten passages from William Blake’s *The Marriage of H
 
 ## Build from source
 
-Install Python and `uv`, then run the commands below from the repository root. The PDF route also needs the WeasyPrint system libraries and two local font families. Verification output goes under `build/`.
+Install Python and `uv`, then run the commands below from the repository root. The PDF route also needs the WeasyPrint system libraries and two local font families. Verification output goes under `build/`. A direct PDF render also writes to `build/` by default.
 
 ```sh
 make install
