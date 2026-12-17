@@ -12,7 +12,7 @@ Run `uv sync --locked --no-install-project` from the checkout root, then use `uv
 | `--output`, `-o` | Path to write. A relative path is resolved from the caller’s working directory. Create its parent directory before calling the command. |
 | `--project-root`, `-r` | Directory containing `config.yaml`, `san/`, and `mhh/`. Defaults to the repository containing the renderer. |
 
-Without `--output`, PDF writes `build/san_complete.pdf` under the project root and creates the `build/` directory. Markdown writes `san_complete.md` in the working directory. Argument errors are handled by `argparse`. A missing dependency, a caught filesystem error, or invalid edition data causes the command to report `Render failed` and exit with status 1.
+Without `--output`, PDF writes `build/san_complete.pdf` under the project root and creates the `build/` directory. Markdown writes `san_complete.md` in the working directory. Argument errors are handled by `argparse`. Unavailable WeasyPrint or its system libraries during PDF rendering, a caught filesystem error, or invalid edition data causes the command to report `Render failed` and exit with status 1.
 
 The [Makefile](../../Makefile) puts both formats under `BUILD_DIR` (default `build`), provisions locked dependencies, and protects the tracked copies from a repository-root output directory. `make check` runs the native rendering tests. `make clean` removes the two generated files in `BUILD_DIR`.
 
