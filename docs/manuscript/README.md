@@ -39,6 +39,13 @@ The exported controls stabilize repeated font subsetting and PDF generation in t
 
 ## Check the edition
 
+`make check` runs the [native unittest suite](../../tests/test_render.py).
+It verifies input errors, pairing, front matter, HTML conversion, and
+Markdown output. The default PDF destination and missing-WeasyPrint
+cases simulate those branches without writing a real PDF. Use
+`make render` with the documented libraries and fonts for actual native PDF
+production. The pinned Template reader below is a separate build.
+
 1. Check that the Markdown contains each numbered pair 01–10 in order. Read the module and poem headings, including the ending Song of Liberty and Chorus.
 2. Inspect the PDF’s page count, landscape geometry, and embedded fonts. Extract its text, then compare it with the assembled Markdown and the retained edition. Record the text-normalization rules used in the comparison. The retained v2 baseline is 46 landscape A4 pages.
 3. Inspect the whole candidate. Pay particular attention to the front matter, pair transitions, long paragraphs, typography, and the final Chorus. Record actual differences to the baseline along with the exact source revision and artifact hashes.

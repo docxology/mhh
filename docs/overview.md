@@ -37,4 +37,8 @@ The results are `build/san_complete.md` and `build/san_complete.pdf`. Use `BUILD
 
 ## Verify
 
-Run `make check` for the local source and assembly gate. Use the [manuscript guide](manuscript/README.md) to inspect the two output formats and record layout and runtime evidence for a candidate. Use the [provenance guide](provenance.md) to verify the retained files against the published v2 edition.
+Run `make check` for local source, CLI, and assembly tests. A fresh
+`make render` and inspection of its PDF provide the separate native
+facing-column check. The [manuscript guide](manuscript/README.md#check-the-edition)
+explains how to record that result. Use the [provenance guide](provenance.md)
+to verify the retained files against the published v2 edition.
