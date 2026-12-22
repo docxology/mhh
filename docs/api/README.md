@@ -14,7 +14,12 @@ Run `uv sync --locked --no-install-project` from the checkout root, then use `uv
 
 Without `--output`, PDF writes `build/san_complete.pdf` under the project root and creates the `build/` directory. Markdown writes `san_complete.md` in the working directory. Argument errors are handled by `argparse`. Unavailable WeasyPrint or its system libraries during PDF rendering, a caught filesystem error, or invalid edition data causes the command to report `Render failed` and exit with status 1.
 
-The [Makefile](../../Makefile) puts both formats under `BUILD_DIR` (default `build`), provisions locked dependencies, and protects the tracked copies from a repository-root output directory. `make check` runs the native rendering tests. `make clean` removes the two generated files in `BUILD_DIR`.
+The [Makefile](../../Makefile) puts both formats under `BUILD_DIR` (default
+`build`), creates that directory for the render targets, and rejects the
+repository root as `BUILD_DIR`. Direct CLI and Python calls with explicit
+output paths use the caller's destination. Choose a review path away from
+the retained edition. `make clean` removes only `san_complete.pdf` and
+`san_complete.md` in `BUILD_DIR`. See [what the native checks cover](../manuscript/README.md#check-the-edition).
 
 ## Internal Python interfaces
 
@@ -22,8 +27,8 @@ The [Makefile](../../Makefile) puts both formats under `BUILD_DIR` (default `bui
 
 | Method | Contract |
 | --- | --- |
-| `SANRenderer(project_root=None)` and `load_config()` | Load edition metadata from `config.yaml`. Validate the `project`, `author`, and `publication` mappings. Normalize a YAML publication date to an ISO date string. |
-| `load_san_module()`, `load_mhh_section()`, and `load_numbered_source()` | Read a UTF-8 source file for a mapped two-digit section number. Missing or blank files raise `ValueError`. |
+| `SANRenderer(project_root=None)` and `load_config()` | Load UTF-8 YAML from the edition root. Require the `project`, `author`, and `publication` mappings, with nonempty strings in their required fields. A YAML date object is converted with `isoformat()`. ORCID, email, URL, and string dates are accepted as text without syntax validation. Missing configuration, invalid YAML, and invalid required field types or empty values raise `ValueError`. |
+| `load_san_module()`, `load_mhh_section()`, and `load_numbered_source()` | Read a UTF-8 source file for a mapped section number. Unknown section numbers raise `KeyError`. A missing or blank file for a known section raises `ValueError`. |
 | `paired_sections()` | Yield `(title, san_content, mhh_content)` for sections 01–10 in order. |
 | `front_matter()` | Return label, value, and optional link triples for the edition byline and publication reference. |
 | `create_html_content()` and `process_content_for_pdf()` | Produce the paired HTML fragment and convert the source Markdown. The original poem column preserves verse line breaks. |
