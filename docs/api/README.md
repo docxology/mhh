@@ -32,6 +32,6 @@ the retained edition. `make clean` removes only `san_complete.pdf` and
 | `paired_sections()` | Yield `(title, san_content, mhh_content)` for sections 01–10 in order. |
 | `front_matter()` | Return label, value, and optional link triples for the edition byline and publication reference. |
 | `create_html_content()` and `process_content_for_pdf()` | Produce the paired HTML fragment and convert the source Markdown. The original poem column preserves verse line breaks. |
-| `render_markdown()` and `render_pdf()` | Write the sequential UTF-8 Markdown or facing-column PDF to the supplied path. The methods default to `san_complete.md` and `san_complete.pdf` respectively. PDF uses 300 DPI unless `high_quality=False` selects 96 DPI. |
+| `render_markdown()` and `render_pdf()` | Write the sequential UTF-8 Markdown or facing-column PDF to the supplied path. `render_markdown()` defaults to `san_complete.md` in the working directory; `render_pdf()` defaults to `build/san_complete.pdf` under the project root and creates the directory. PDF caps embedded-image resolution at 300 DPI unless `high_quality=False` selects 96 DPI (WeasyPrint’s `dpi` option; vector text is unaffected). |
 
 [Renderer tests](../../tests/test_render.py) · [Verify a rendered edition](../manuscript/README.md#check-the-edition)

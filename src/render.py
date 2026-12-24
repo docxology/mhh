@@ -180,18 +180,26 @@ class SANRenderer:
         converter.inlinePatterns.deregister("html")
         return converter.convert(content)
 
-    def render_pdf(self, output_file: str = "san_complete.pdf", high_quality: bool = True):
-        """Render the combined content to PDF with enhanced quality settings.
-        
+    def render_pdf(self, output_file: str | Path | None = None, high_quality: bool = True):
+        """Render the combined content to PDF.
+
         Args:
-            output_file: Path to output PDF file
-            high_quality: If True, use 300 DPI resolution for print quality (default: True)
+            output_file: Path to the output PDF. Defaults to
+                build/san_complete.pdf under the project root.
+            high_quality: If True, cap embedded-image resolution at 300 DPI;
+                False selects 96 DPI.
         """
+        if output_file is None:
+            output_file = self.project_root / "build" / "san_complete.pdf"
+
         if not WEASYPRINT_AVAILABLE:
             raise ImportError(
                 "PDF rendering requires WeasyPrint and its Pango/Cairo libraries. "
                 "Install the system libraries and run uv sync, or use --format md."
             )
+
+        output_path = Path(output_file)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
 
         # Get HTML content directly
         html_content = self.create_html_content()
@@ -462,18 +470,19 @@ class SANRenderer:
         font_config = FontConfiguration()
         html_doc = HTML(string=full_html)
         
-        # Use 300 DPI for high-quality print output (default is 96 DPI)
+        # WeasyPrint's `dpi` option caps embedded-image resolution
+        # (the default is 96 DPI). Vector text is unaffected.
         dpi = 300 if high_quality else 96
         html_doc.write_pdf(
-            output_file, 
+            output_path,
             font_config=font_config,
-            resolution=dpi,
+            dpi=dpi,
             optimize_images=False,  # Preserve image quality
             uncompressed_pdf=False  # Keep file size reasonable while maintaining quality
         )
 
         quality_level = "high-quality (300 DPI)" if high_quality else "standard (96 DPI)"
-        print(f"PDF rendered successfully at {quality_level}: {output_file}")
+        print(f"PDF rendered successfully at {quality_level}: {output_path}")
 
     def render_markdown(self, output_file: str = "san_complete.md"):
         """Render the combined content to a single markdown file."""
