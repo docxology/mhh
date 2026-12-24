@@ -6,7 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import yaml
 
@@ -137,6 +137,35 @@ class RenderTests(unittest.TestCase):
         write_pdf.assert_called_once_with(self.root / "build" / "san_complete.pdf")
         self.assertTrue((self.root / "build").is_dir())
         self.assertEqual(retained.read_bytes(), b"retained")
+
+    def test_render_pdf_method_default_preserves_retained_edition(self):
+        retained = self.root / "san_complete.pdf"
+        retained.write_bytes(b"retained")
+        document = MagicMock()
+        with patch.object(render, "WEASYPRINT_AVAILABLE", True), \
+                patch.object(render, "HTML", create=True) as html_class, \
+                patch.object(render, "FontConfiguration", create=True), \
+                contextlib.redirect_stdout(io.StringIO()):
+            html_class.return_value = document
+            self.renderer.render_pdf()
+        target = document.write_pdf.call_args.args[0]
+        self.assertEqual(Path(target), self.root / "build" / "san_complete.pdf")
+        self.assertTrue((self.root / "build").is_dir())
+        self.assertEqual(retained.read_bytes(), b"retained")
+
+    def test_render_pdf_uses_weasyprint_dpi_option(self):
+        for high_quality, expected_dpi in ((True, 300), (False, 96)):
+            with self.subTest(high_quality=high_quality):
+                document = MagicMock()
+                with patch.object(render, "WEASYPRINT_AVAILABLE", True), \
+                        patch.object(render, "HTML", create=True) as html_class, \
+                        patch.object(render, "FontConfiguration", create=True), \
+                        contextlib.redirect_stdout(io.StringIO()):
+                    html_class.return_value = document
+                    self.renderer.render_pdf(self.root / "edition.pdf", high_quality=high_quality)
+                kwargs = document.write_pdf.call_args.kwargs
+                self.assertEqual(kwargs["dpi"], expected_dpi)
+                self.assertNotIn("resolution", kwargs)
 
     def test_missing_weasyprint_fails_pdf_but_allows_markdown(self):
         output = self.root / "edition.pdf"
