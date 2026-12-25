@@ -167,6 +167,39 @@ class RenderTests(unittest.TestCase):
                 self.assertEqual(kwargs["dpi"], expected_dpi)
                 self.assertNotIn("resolution", kwargs)
 
+    def test_render_pdf_blocks_remote_and_postscript_resources(self):
+        document = MagicMock()
+        with patch.object(render, "WEASYPRINT_AVAILABLE", True), \
+                patch.object(render, "HTML", create=True) as html_class, \
+                patch.object(render, "FontConfiguration", create=True), \
+                patch.object(render, "default_url_fetcher", create=True) as fetcher, \
+                contextlib.redirect_stdout(io.StringIO()):
+            html_class.return_value = document
+            self.renderer.render_pdf(self.root / "edition.pdf")
+
+            url_fetcher = html_class.call_args.kwargs["url_fetcher"]
+            blocked = (
+                "https://example.org/tracker.png",
+                "http://127.0.0.1:8000/private.png",
+                "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>",
+                "figure.eps",
+                (self.root / "figures" / "plate.eps").as_uri(),
+                (self.root / ".." / "outside.png").resolve().as_uri(),
+            )
+            for url in blocked:
+                with self.subTest(url=url):
+                    with self.assertRaisesRegex(ValueError, "Blocked"):
+                        url_fetcher(url)
+            fetcher.assert_not_called()
+
+            local_figure = self.root / "figures" / "plate.png"
+            local_figure.parent.mkdir(exist_ok=True)
+            local_figure.write_bytes(b"")
+            fetcher.return_value = {"string": b""}
+            self.assertEqual(url_fetcher(local_figure.as_uri()), {"string": b""})
+            url_fetcher("figures/plate.png")
+            self.assertEqual(fetcher.call_count, 2)
+
     def test_missing_weasyprint_fails_pdf_but_allows_markdown(self):
         output = self.root / "edition.pdf"
         stderr = io.StringIO()

@@ -7,6 +7,7 @@ Combines numbered poem sections with corresponding SAN modules
 from datetime import date
 from html import escape
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 import markdown
 import yaml
@@ -14,11 +15,17 @@ import yaml
 try:
     from weasyprint import HTML
     from weasyprint.text.fonts import FontConfiguration
+    from weasyprint.urls import default_url_fetcher
     WEASYPRINT_AVAILABLE = True
 except (ImportError, OSError):
     # OSError: WeasyPrint's Pango/Cairo system libraries are missing.
     # Markdown rendering does not need them, so degrade instead of failing.
     WEASYPRINT_AVAILABLE = False
+    default_url_fetcher = None
+
+# WeasyPrint 66 hands EPS/PostScript files to Ghostscript. The edition sources
+# never reference such files, so refuse them along with every non-local scheme.
+BLOCKED_RESOURCE_SUFFIXES = frozenset({".eps", ".epsf", ".epsi", ".ps"})
 
 class SANRenderer:
     def __init__(self, project_root: Path | str | None = None):
@@ -179,6 +186,36 @@ class SANRenderer:
         converter.preprocessors.deregister("html_block")
         converter.inlinePatterns.deregister("html")
         return converter.convert(content)
+
+    def check_resource_url(self, url: str) -> None:
+        """Reject resource references that leave the trusted local input set."""
+        parsed = urlparse(url)
+        scheme = parsed.scheme.lower()
+        if scheme not in ("", "file") or parsed.netloc not in ("", "localhost"):
+            raise ValueError(f"Blocked non-local resource reference: {url}")
+        raw_path = unquote(
+            parsed.path if scheme == "file" else url.split("#", 1)[0].split("?", 1)[0]
+        )
+        if Path(raw_path).suffix.lower() in BLOCKED_RESOURCE_SUFFIXES:
+            raise ValueError(f"Blocked PostScript/EPS resource reference: {url}")
+        candidate = Path(raw_path)
+        if not candidate.is_absolute():
+            candidate = self.project_root / candidate
+        try:
+            candidate.resolve().relative_to(self.project_root.resolve())
+        except ValueError as error:
+            raise ValueError(
+                f"Blocked resource reference outside the project root: {url}"
+            ) from error
+
+    def fetch_resource(self, url: str, timeout: int = 10, ssl_context=None, http_headers=None):
+        """Fetch only local, non-PostScript resources for WeasyPrint."""
+        self.check_resource_url(url)
+        if default_url_fetcher is None:
+            raise ImportError("PDF rendering requires WeasyPrint's URL fetcher.")
+        return default_url_fetcher(
+            url, timeout=timeout, ssl_context=ssl_context, http_headers=http_headers
+        )
 
     def render_pdf(self, output_file: str | Path | None = None, high_quality: bool = True):
         """Render the combined content to PDF.
@@ -468,7 +505,7 @@ class SANRenderer:
 
         # Create PDF with enhanced quality settings
         font_config = FontConfiguration()
-        html_doc = HTML(string=full_html)
+        html_doc = HTML(string=full_html, url_fetcher=self.fetch_resource)
         
         # WeasyPrint's `dpi` option caps embedded-image resolution
         # (the default is 96 DPI). Vector text is unaffected.

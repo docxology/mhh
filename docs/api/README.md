@@ -21,6 +21,16 @@ output paths use the caller's destination. Choose a review path away from
 the retained edition. `make clean` removes only `san_complete.pdf` and
 `san_complete.md` in `BUILD_DIR`. See [what the native checks cover](../manuscript/README.md#check-the-edition).
 
+## Resource policy and trusted inputs
+
+PDF output deliberately stays on the WeasyPrint 66.x line for visual parity with the retained v2 PDF: WeasyPrint 70 renders measurably different output, so moving to it is an edition change rather than a dependency bump. Because the 66.x line carries published SSRF and EPS/PostScript advisories, `render_pdf()` passes WeasyPrint a restrictive `url_fetcher` (`SANRenderer.fetch_resource()`):
+
+- only `file:` URLs and relative paths that resolve inside `--project-root` are fetched;
+- non-local schemes such as `http:`, `https:`, and `data:` are rejected;
+- `.eps`, `.epsf`, `.epsi`, and `.ps` files are rejected so they cannot reach Ghostscript.
+
+A blocked reference raises `ValueError`, which the command reports as `Render failed` with exit status 1. Markdown remains trusted input: raw HTML is disabled during conversion, and remote links stay plain hyperlinks that are never fetched. Render only source trees you trust.
+
 ## Internal Python interfaces
 
 [`src/render.py`](../../src/render.py) is a checkout-local implementation. It declares no installed console entry point. The internal `main(argv=None)` parses flags and dispatches to the requested renderer.
@@ -32,6 +42,6 @@ the retained edition. `make clean` removes only `san_complete.pdf` and
 | `paired_sections()` | Yield `(title, san_content, mhh_content)` for sections 01–10 in order. |
 | `front_matter()` | Return label, value, and optional link triples for the edition byline and publication reference. |
 | `create_html_content()` and `process_content_for_pdf()` | Produce the paired HTML fragment and convert the source Markdown. The original poem column preserves verse line breaks. |
-| `render_markdown()` and `render_pdf()` | Write the sequential UTF-8 Markdown or facing-column PDF to the supplied path. `render_markdown()` defaults to `san_complete.md` in the working directory; `render_pdf()` defaults to `build/san_complete.pdf` under the project root and creates the directory. PDF caps embedded-image resolution at 300 DPI unless `high_quality=False` selects 96 DPI (WeasyPrint’s `dpi` option; vector text is unaffected). |
+| `render_markdown()` and `render_pdf()` | Write the sequential UTF-8 Markdown or facing-column PDF to the supplied path. `render_markdown()` defaults to `san_complete.md` in the working directory; `render_pdf()` defaults to `build/san_complete.pdf` under the project root and creates the directory. PDF caps embedded-image resolution at 300 DPI unless `high_quality=False` selects 96 DPI (WeasyPrint’s `dpi` option; vector text is unaffected) and fetches resources only under [the resource policy](#resource-policy-and-trusted-inputs). |
 
 [Renderer tests](../../tests/test_render.py) · [Verify a rendered edition](../manuscript/README.md#check-the-edition)
