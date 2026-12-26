@@ -33,3 +33,10 @@ units:
       - file: 03_fancies.md
       - file: 04_liberty.md
       - file: 05_provenance.md
+files:
+  - reader/00_abstract.md
+  - reader/01_edition.md
+  - reader/02_contraries.md
+  - reader/03_fancies.md
+  - reader/04_liberty.md
+  - reader/05_provenance.md

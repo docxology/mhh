@@ -1,0 +1,17 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "mhh",
+  "description": "Daniel Ari Friedman pairs ten passages from William Blake\u2019s The Marriage of Heaven and Hell with ten contemporary commentaries on agency, embodiment, and the relation between an organism and its surroundings. The landscape PDF places the commentary on the left and Blake\u2019s text on",
+  "version": "0.1.0",
+  "license": "https://spdx.org/licenses/Apache-2.0",
+  "codeRepository": "https://github.com/docxology/mhh",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Daniel Ari",
+      "familyName": "Friedman"
+    }
+  ],
+  "dateCreated": "2026-12-26"
+}

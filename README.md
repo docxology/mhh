@@ -22,3 +22,7 @@ The renderer assembles each pair from matching numbered files in [`mhh/`](mhh) a
 ## License
 
 The repository’s software, documentation, and commentary are licensed under [Apache License 2.0](LICENSE). The Blake transcriptions reproduce a public-domain work, and the retained PDFs are the v2 Zenodo deposit, which is also published under Apache-2.0. See [rights and font attribution](docs/provenance.md#rights-and-font-attribution).
+
+## Tests
+
+Run the renderer test suite with `make check` (which syncs locked dependencies and runs `uv run --no-sync python -m unittest discover -s tests -v`). CI in `.github/workflows/check.yml` runs the same checks and renders the Markdown edition.

@@ -11,3 +11,10 @@ The project pairs ten *Synthesis of Agent and Niche* modules with ten sections o
 | Verify a fresh manuscript candidate | [Rendering and verification](manuscript/README.md) |
 | Cite a published version or verify a retained file | [Provenance and citation](provenance.md) · [Citation metadata](../CITATION.cff) |
 | Change repository sources | [Repository guidance](../AGENTS.md) |
+
+## Repository standard
+
+- [Documentation index](documentation-index.md)
+- [Public-repository standard](repository-standard.md)
+- [Verification commands](verification.md)
+- [API index](api/index.md)
