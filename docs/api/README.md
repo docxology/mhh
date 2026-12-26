@@ -2,6 +2,11 @@
 
 The paired edition exposes a checkout-local command and Make targets. The Template reading companion has a separate [rendering workflow](../manuscript/README.md#build-the-template-reading-companion).
 
+The generated [index.md](index.md) is produced from `src/render.py` and
+repository metadata by `scripts/build_api_docs.py`; regenerate it with
+`uv run --no-sync python scripts/build_api_docs.py --write` and verify it with
+`--check` (CI runs the check). Do not edit `index.md` by hand.
+
 ## Command line
 
 Run `uv sync --locked --no-install-project` from the checkout root, then use `uv run --no-sync python src/render.py`. The renderer reads `config.yaml` and the ten numbered Markdown pairs in `san/` and `mhh/`.

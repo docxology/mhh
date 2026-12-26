@@ -15,6 +15,14 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
       - name: Run renderer tests
-        run: make check
+        run: make test
       - name: Render Markdown edition
         run: make render-md
+      - name: Check version consistency
+        run: uv run --no-sync python scripts/check_versioning.py --root .
+      - name: Check API documentation is current
+        run: uv run --no-sync python scripts/build_api_docs.py --check
+      - name: Validate and render reading companion manuscript
+        run: |
+          uv run --no-sync python scripts/render_manuscript.py --root . --formats md,html
+          uv run --no-sync python scripts/render_manuscript.py --root . --check

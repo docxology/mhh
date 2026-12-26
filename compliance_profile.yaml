@@ -1,0 +1,68 @@
+# Compliance profile for docxology/mhh.
+# Read by scripts/check_compliance.py; keep in sync with docs/repository-standard.md.
+standard: docxology-public-repository-standard
+standard_version: "0.1.0"
+inherits: docxology/template
+
+required_files:
+  - README.md
+  - LICENSE
+  - CITATION.cff
+  - CHANGELOG.md
+  - AGENTS.md
+  - CONTRIBUTING.md
+  - pyproject.toml
+  - docs/README.md
+  - docs/documentation-index.md
+  - docs/repository-standard.md
+  - docs/verification.md
+  - docs/manuscript/README.md
+  - docs/manuscript/config.yaml
+  - docs/manuscript/references.bib
+  - docs/api/README.md
+
+required_directories:
+  - docs
+  - docs/manuscript
+  - docs/api
+  - docs/guides
+  - tests
+  - .github/workflows
+
+recommended_files:
+  - codemeta.json
+  - compliance_profile.yaml
+  - run.sh
+  - docs/releases/v0.1.0.md
+
+tests:
+  minimum_test_files: 1
+  command: "make test"
+
+manuscript:
+  root: docs/manuscript
+  config: docs/manuscript/config.yaml
+  bibliography: docs/manuscript/references.bib
+  render_manifest: output/manuscript/render_manifest.json
+
+versioning:
+  scheme: semver-or-calver
+  package_version: "0.1.0"
+  sources:
+    - pyproject.toml
+    - src/san/__init__.py
+    - CITATION.cff
+    - CHANGELOG.md
+    - docs/manuscript/config.yaml
+
+api_docs:
+  directory: docs/api
+  generated_index: docs/api/index.md
+  command: "uv run --no-sync python scripts/build_api_docs.py --check"
+
+severity_levels:
+  - critical
+  - major
+  - medium
+  - minor
+  - ambitious
