@@ -60,6 +60,26 @@ pdftotext -layout "$edition/san_complete.pdf" "$edition/san_complete.txt"
 
 [Verify published files](../provenance.md#verify-the-retained-v2) · [Documentation index](../README.md)
 
+## Validate and render the reading companion offline
+
+The ordered `files` list in [config.yaml](config.yaml) points at the six
+`reader/` sections that form the sequential companion. Validate the sources,
+render deterministic Markdown/HTML with a SHA-256 manifest, and verify the
+manifest from the repository root:
+
+```sh
+uv run --no-sync python scripts/render_manuscript.py --root . --validate-only
+uv run --no-sync python scripts/render_manuscript.py --root . --formats md,html
+uv run --no-sync python scripts/render_manuscript.py --root . --check
+```
+
+Outputs go to git-ignored `output/manuscript/`: `_combined_manuscript.md`,
+`manuscript.html`, and `render_manifest.json`. PDF rendering is added when
+Pandoc and XeLaTeX are available and is otherwise recorded under `skipped` in
+the manifest. Do not hand-edit rendered output; fix the `reader/` sources and
+re-render. The offline renderer consumes the same companion sources as the
+Template pipeline below and is the manuscript gate run in CI.
+
 ## Build the Template reading companion
 
 The sequential companion gives readers a close reading of all ten pairs, with a link to each Blake passage and its matching Friedman module. Browse the [companion sections](reader/README.md) or start with [How to read the edition](reader/01_edition.md). The [published PDF](https://doi.org/10.5281/zenodo.17243488) and the native render above present the facing columns.

@@ -1,14 +1,22 @@
 cff-version: 1.2.0
-message: "Cite the Zenodo v2 record when referring to the published paired edition."
+message: "Cite the Zenodo v2 record when referring to the published paired edition; cite this repository metadata for the software and documentation package."
 title: "Synthesis of Agent and Niche: The Marriage of Heaven and Hell"
 type: software
 version: "0.1.0"
+date-released: "2026-12-26"
+license: Apache-2.0
 authors:
   - family-names: Friedman
     given-names: Daniel Ari
     orcid: "https://orcid.org/0000-0001-6232-9096"
 repository-code: "https://github.com/docxology/mhh"
-license: Apache-2.0
+url: "https://github.com/docxology/mhh"
+keywords:
+  - William Blake
+  - The Marriage of Heaven and Hell
+  - ecological psychology
+  - active inference
+  - docxology
 preferred-citation:
   type: report
   title: "Synthesis of Agent and Niche"

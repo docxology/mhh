@@ -1,5 +1,9 @@
 # docxology public-repository standard (v0.1.0)
 
+> Repository note: `docxology/mhh` abides by this standard. Repository-specific
+> commands and expected results are in [verification.md](verification.md); the
+> reading-companion sources are listed in `docs/manuscript/config.yaml`.
+
 This document is the normative standard for repositories in the `docxology`
 fleet. It is aligned with `docxology/template` (the manuscript-rendering and
 research-codebase meta-repo) and demonstrated by this repository,
@@ -131,8 +135,8 @@ Additional rules:
   and version; DOIs MUST NOT be invented.
 - `AGENTS.md` MUST prohibit secrets in tracked files, force-pushes, moving
   tags, bypassing failing gates, and hand-editing generated artifacts.
-- Repositories MUST NOT retain machine-local absolute paths (`/Users/<name>/`,
-  `/home/<name>/`) in tracked public outputs.
+- Repositories MUST NOT retain machine-local absolute paths (for example,
+  user home-directory paths) in tracked public outputs.
 
 ## 9. Relationship to `docxology/template`
 

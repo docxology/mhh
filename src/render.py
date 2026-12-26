@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """
-SAN Render Module
-Combines numbered poem sections with corresponding SAN modules
+Paired-edition renderer for Synthesis of Agent and Niche.
+
+Combines numbered Blake (*The Marriage of Heaven and Hell*) poem sections in
+``mhh/`` with corresponding SAN commentary modules in ``san/`` into Markdown
+or a facing-column landscape PDF.
 """
 
 from datetime import date
@@ -28,7 +31,10 @@ except (ImportError, OSError):
 BLOCKED_RESOURCE_SUFFIXES = frozenset({".eps", ".epsf", ".epsi", ".ps"})
 
 class SANRenderer:
+    """Load edition configuration and render numbered poem/commentary pairs."""
+
     def __init__(self, project_root: Path | str | None = None):
+        """Initialize the renderer for *project_root* and load edition config."""
         default_root = Path(__file__).resolve().parent.parent
         self.project_root = Path(project_root) if project_root is not None else default_root
         self.mhh_dir = self.project_root / "mhh"
@@ -96,6 +102,7 @@ class SANRenderer:
         return self.load_numbered_source(self.san_dir, section_num)
 
     def load_numbered_source(self, directory: Path, section_num: str) -> str:
+        """Read a non-empty UTF-8 numbered source file from *directory*."""
         source = directory / f"{section_num}_{self.section_mapping[section_num]}.md"
         try:
             content = source.read_text(encoding="utf-8")
@@ -106,11 +113,13 @@ class SANRenderer:
         return content
 
     def paired_sections(self):
+        """Yield title, SAN commentary, and Blake passage for sections 01–10."""
         for section_num, module_name in self.section_mapping.items():
             title = f"{section_num}: {module_name.replace('_', ' ').title()}"
             yield title, self.load_san_module(section_num), self.load_mhh_section(section_num)
 
     def front_matter(self):
+        """Return label, value, and link triples for the edition front matter."""
         author = self.config["author"]
         publication = self.config["publication"]
         orcid = author["orcid"]
@@ -550,6 +559,7 @@ class SANRenderer:
         print(f"Markdown rendered successfully: {output_file}")
 
 def main(argv=None):
+    """Parse CLI options and render the requested edition format."""
     import argparse
 
     parser = argparse.ArgumentParser(description='Render SAN document')

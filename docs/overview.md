@@ -10,7 +10,10 @@
 | [`san/`](../san/) | Ten corresponding *Synthesis of Agent and Niche* modules. |
 | [`config.yaml`](../config.yaml) | Front matter and the related published edition. |
 | [`src/render.py`](../src/render.py) | Native Markdown and WeasyPrint PDF renderer. |
-| [`Makefile`](../Makefile) | Local build, checking, and cleanup commands. |
+| [`src/san/__init__.py`](../src/san/__init__.py) | Package version marker (`__version__ = "0.1.0"`). |
+| [`scripts/`](../scripts/) | Version, API-doc, and manuscript validation/rendering scripts. |
+| [`docs/`](README.md) | Standard, guides, verification, provenance, API reference, and reading-companion sources. |
+| [`Makefile`](../Makefile) | Local build, testing, checking, and cleanup commands. |
 | [`SAN_DAF_10-01-2025.pdf`](../SAN_DAF_10-01-2025.pdf) and [`san_complete.pdf`](../san_complete.pdf) | Byte-identical retained copies of the v2 deposit. |
 | `build/` | Default destination for newly generated review outputs. |
 
@@ -37,8 +40,13 @@ The results are `build/san_complete.md` and `build/san_complete.pdf`. Use `BUILD
 
 ## Verify
 
-Run `make check` for local source, CLI, and assembly tests. A fresh
+Run `make check` (or `make test`) for local source, CLI, and assembly tests. A fresh
 `make render` and inspection of its PDF provide the separate native
 facing-column check. The [manuscript guide](manuscript/README.md#check-the-edition)
 explains how to record that result. Use the [provenance guide](provenance.md)
 to verify the retained files against the published v2 edition.
+
+Repository-standard verification commands, version/API/manuscript checks, and
+expected results are in [verification.md](verification.md). The normative
+docxology contract this repository follows is in
+[repository-standard.md](repository-standard.md).

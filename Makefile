@@ -1,4 +1,4 @@
-.PHONY: install check render render-md clean help
+.PHONY: install check test render render-md clean help
 
 BUILD_DIR ?= build
 RUN = uv run --no-sync python
@@ -10,6 +10,7 @@ endif
 help:
 	@echo "install    Install locked dependencies"
 	@echo "check      Verify source pairing and rendering behavior"
+	@echo "test       Run the renderer test suite (alias for check)"
 	@echo "render     Write $(BUILD_DIR)/san_complete.pdf"
 	@echo "render-md  Write $(BUILD_DIR)/san_complete.md"
 	@echo "clean      Remove the generated PDF and Markdown"
@@ -19,6 +20,8 @@ install:
 
 check: install
 	$(RUN) -m unittest discover -s tests -v
+
+test: check
 
 render: install
 	mkdir -p "$(BUILD_DIR)"

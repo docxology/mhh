@@ -1,7 +1,7 @@
 paper:
   title: "Synthesis of Agent and Niche"
   subtitle: "A reading companion to the paired edition of William Blake’s The Marriage of Heaven and Hell"
-  version: "1.0"
+  version: "0.1.0"
 
 authors:
   - name: Daniel Ari Friedman
@@ -10,6 +10,10 @@ authors:
 publication:
   github_repository: docxology/mhh
   repository_url: https://github.com/docxology/mhh
+  edition: "Reading companion to the published paired edition v2 (2025-10-01)"
+  related_doi: "https://doi.org/10.5281/zenodo.17243488"
+  visibility: public
+  license: Apache-2.0
 
 manuscript_dir: docs/manuscript
 
@@ -33,6 +37,7 @@ units:
       - file: 03_fancies.md
       - file: 04_liberty.md
       - file: 05_provenance.md
+
 files:
   - reader/00_abstract.md
   - reader/01_edition.md
