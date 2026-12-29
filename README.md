@@ -4,7 +4,7 @@ Daniel Ari Friedman pairs ten passages from William Blake’s *The Marriage of H
 
 **Read the published edition.** Zenodo published the paired edition as *Synthesis of Agent and Niche*, version 2, on October 1, 2025. The dated PDF in this repository is byte-for-byte identical to that deposit. [Zenodo v2](https://doi.org/10.5281/zenodo.17243488) · [PDF](SAN_DAF_10-01-2025.pdf) · [Citation](CITATION.cff)
 
-The repository software and documentation package version is `0.1.0` (see [CHANGELOG.md](CHANGELOG.md) and [CITATION.cff](CITATION.cff)). That package version is distinct from the published Zenodo v2 edition dated October 1, 2025, which is recorded under `preferred-citation` in the citation metadata.
+The repository software and documentation package version is `2026.12.29` (see [CHANGELOG.md](CHANGELOG.md) and [CITATION.cff](CITATION.cff)). That package version is distinct from the published Zenodo v2 edition dated October 1, 2025, which is recorded under `preferred-citation` in the citation metadata.
 
 ## Build from source
 
@@ -48,4 +48,4 @@ The repository’s software, documentation, and commentary are licensed under [A
 
 ## Citation
 
-Use [CITATION.cff](CITATION.cff) for citation metadata. Cite the Zenodo v2 record ([DOI 10.5281/zenodo.17243488](https://doi.org/10.5281/zenodo.17243488), 2025-10-01) when referring to the published paired edition; the repository package metadata carries version `0.1.0` for the software and documentation.
+Use [CITATION.cff](CITATION.cff) for citation metadata. Cite the Zenodo v2 record ([DOI 10.5281/zenodo.17243488](https://doi.org/10.5281/zenodo.17243488), 2025-10-01) when referring to the published paired edition; the repository package metadata carries version `2026.12.29` for the software and documentation.

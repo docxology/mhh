@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "mhh — Synthesis of Agent and Niche: The Marriage of Heaven and Hell",
   "description": "Paired-edition renderer and reading companion pairing ten passages from William Blake's The Marriage of Heaven and Hell with ten contemporary commentaries on agency, embodiment, and organism-environment relations by Daniel Ari Friedman.",
-  "version": "0.1.0",
+  "version": "2026.12.29",
   "license": "https://spdx.org/licenses/Apache-2.0",
   "codeRepository": "https://github.com/docxology/mhh",
   "programmingLanguage": "Python",

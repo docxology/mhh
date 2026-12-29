@@ -4,7 +4,7 @@
 > repository metadata. Do not edit by hand; verify with
 > `python scripts/build_api_docs.py --check`.
 
-Package version: `0.1.0` · reading companion: `Synthesis of Agent and Niche` v`0.1.0`
+Package version: `2026.12.29` · reading companion: `Synthesis of Agent and Niche` v`2026.12.29`
 
 The narrative renderer interface reference (CLI flags, error handling,
 output paths, and the PDF resource policy) is [`README.md`](README.md).

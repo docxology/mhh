@@ -2,8 +2,7 @@ cff-version: 1.2.0
 message: "Cite the Zenodo v2 record when referring to the published paired edition; cite this repository metadata for the software and documentation package."
 title: "Synthesis of Agent and Niche: The Marriage of Heaven and Hell"
 type: software
-version: "0.1.0"
-date-released: "2026-12-26"
+version: "2026.12.29"
 license: Apache-2.0
 authors:
   - family-names: Friedman

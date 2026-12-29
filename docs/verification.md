@@ -13,7 +13,7 @@ locked environment installed by `make install`
 | `make test` | Alias for `make check`; used by CI so the test invocation is explicit |
 | `make render-md` | Renders the sequential Markdown edition to `build/san_complete.md` from `mhh/`, `san/`, and `config.yaml` |
 | `make render` | Renders the facing-column PDF to `build/san_complete.pdf`; requires WeasyPrint 66.x, its system libraries, and the documented fonts (not run in CI) |
-| `uv run --no-sync python scripts/check_versioning.py --root .` | Package version `0.1.0` is valid SemVer and agrees across `pyproject.toml`, `src/san/__init__.py`, `CITATION.cff` top-level `version`, and the newest `CHANGELOG.md` heading |
+| `uv run --no-sync python scripts/check_versioning.py --root .` | Package version `2026.12.29` is valid CalVer and agrees across `pyproject.toml`, `src/san/__init__.py`, `CITATION.cff` top-level `version`, and the newest `CHANGELOG.md` heading |
 | `uv run --no-sync python scripts/build_api_docs.py --check` | `docs/api/index.md` exactly matches the generator output derived from `src/render.py` and repository metadata (no hand edits) |
 | `uv run --no-sync python scripts/render_manuscript.py --root . --validate-only` | `docs/manuscript/config.yaml` lists the six `reader/` sections in `files`; all exist, are non-empty, stay inside `docs/manuscript/`, and contain no unresolved placeholders |
 | `uv run --no-sync python scripts/render_manuscript.py --root . --formats md,html` | Renders the reading companion offline to `output/manuscript/_combined_manuscript.md`, `manuscript.html`, and `render_manifest.json` with source/output SHA-256 digests |
@@ -33,7 +33,7 @@ locally first so the recommended `manuscript.render.manifest` check sees
 `output/manuscript/render_manifest.json`; rendered output is git-ignored and
 regenerable.
 
-## Expected results (v0.1.0)
+## Expected results for development version 2026.12.29
 
 - `make test` / `make check`: all renderer tests pass (`unittest` discovery,
   including source pairing, CLI, Markdown/HTML output, and PDF resource and
@@ -42,10 +42,10 @@ regenerable.
 - `check_versioning.py` exits with status `0` and prints one line per check.
 
   ```text
-  PASS pyproject version: 0.1.0
-  PASS src/san/__init__.py __version__: 0.1.0
-  PASS CITATION.cff version: 0.1.0
-  PASS CHANGELOG newest: 0.1.0
+  PASS pyproject version: 2026.12.29
+  PASS src/san/__init__.py __version__: 2026.12.29
+  PASS CITATION.cff version: 2026.12.29
+  PASS CHANGELOG newest: 2026.12.29
   ```
 
 - `build_api_docs.py --check`: `docs/api/index.md is current`.

@@ -14,7 +14,7 @@
 - Follow [docs/repository-standard.md](docs/repository-standard.md) and keep
   `docs/`, `docs/manuscript/`, `docs/api/`, tests, CI, and version metadata in
   sync.
-- Keep the package version `0.1.0` consistent across `pyproject.toml`,
+- Keep the package version `2026.12.29` consistent across `pyproject.toml`,
   `src/san/__init__.py`, `CITATION.cff` top-level `version`,
   `docs/manuscript/config.yaml` `paper.version`, and the newest released
   `CHANGELOG.md` heading. The Zenodo v2 published edition is separate and lives

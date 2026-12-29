@@ -2,15 +2,21 @@
 
 All notable changes to the `mhh` repository are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
-and the software package uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+and the software package uses [Calendar Versioning](https://calver.org/).
 
-The repository package version `0.1.0` is distinct from the published paired
+The repository software and documentation package is distinct from the published paired
 edition *Synthesis of Agent and Niche* v2 (Zenodo, 2025-10-01, DOI
 `10.5281/zenodo.17243488`). The Zenodo deposit predates this changelog and is
 recorded in `CITATION.cff` under `preferred-citation`; this compliance update
 did not create or modify any DOI, deposited file, or Zenodo record.
 
 ## [Unreleased]
+
+## [2026.12.29] (planned)
+
+### Changed
+
+- Use calendar versions in the form `YYYY.MM.DD`, with an optional same-day revision. Earlier release identifiers remain unchanged.
 
 ## [0.1.0] - 2026-12-26
 

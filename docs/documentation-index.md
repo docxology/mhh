@@ -9,8 +9,8 @@ Complete index of tracked documentation in this repository.
 | [`../README.md`](../README.md) | Front door: paired edition, build commands, tests, license, citation |
 | [`../AGENTS.md`](../AGENTS.md) | Working rules for human and AI contributors |
 | [`../CONTRIBUTING.md`](../CONTRIBUTING.md) | Development setup, change workflow, checks, release steps |
-| [`../CHANGELOG.md`](../CHANGELOG.md) | Repository package changelog (Keep a Changelog + SemVer) |
-| [`../CITATION.cff`](../CITATION.cff) | Citation metadata (package 0.1.0; Zenodo v2 preferred citation) |
+| [`../CHANGELOG.md`](../CHANGELOG.md) | Repository package changelog (Keep a Changelog + CalVer) |
+| [`../CITATION.cff`](../CITATION.cff) | Citation metadata (package 2026.12.29; Zenodo v2 preferred citation) |
 | [`../ABSTRACT.md`](../ABSTRACT.md) | Abstract of the paired edition |
 | [`../compliance_profile.yaml`](../compliance_profile.yaml) | Declarative profile consumed by the compliance checker |
 | [`../codemeta.json`](../codemeta.json) | CodeMeta software metadata |
