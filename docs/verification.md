@@ -39,7 +39,15 @@ regenerable.
   including source pairing, CLI, Markdown/HTML output, and PDF resource and
   fallback branches).
 - `make render-md`: writes `build/san_complete.md` with all ten numbered pairs.
-- `check_versioning.py`: `version=0.1.0 package=san ok=True`.
+- `check_versioning.py` exits with status `0` and prints one line per check.
+
+  ```text
+  PASS pyproject version: 0.1.0
+  PASS src/san/__init__.py __version__: 0.1.0
+  PASS CITATION.cff version: 0.1.0
+  PASS CHANGELOG newest: 0.1.0
+  ```
+
 - `build_api_docs.py --check`: `docs/api/index.md is current`.
 - `render_manuscript.py --formats md,html` followed by `--check`: sources and
   outputs match the generated manifest.
