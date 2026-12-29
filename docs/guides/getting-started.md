@@ -61,7 +61,7 @@ contract. `check_compliance.py` from a checkout of
 
 - `mhh/`, `san/`, `config.yaml` — paired source texts and edition metadata.
 - `src/render.py` — native Markdown and WeasyPrint PDF renderer.
-- `src/san/__init__.py` — package version marker (`__version__ = "0.1.0"`).
+- `src/san/__init__.py` — package version marker (`__version__ = "2026.12.29"`).
 - `scripts/` — version, API-doc, and manuscript validation/rendering scripts.
 - `docs/` — standard, guides, verification, provenance, API reference, and
   reading-companion sources.

@@ -10,7 +10,7 @@
 | [`san/`](../san/) | Ten corresponding *Synthesis of Agent and Niche* modules. |
 | [`config.yaml`](../config.yaml) | Front matter and the related published edition. |
 | [`src/render.py`](../src/render.py) | Native Markdown and WeasyPrint PDF renderer. |
-| [`src/san/__init__.py`](../src/san/__init__.py) | Package version marker (`__version__ = "0.1.0"`). |
+| [`src/san/__init__.py`](../src/san/__init__.py) | Package version marker (`__version__ = "2026.12.29"`). |
 | [`scripts/`](../scripts/) | Version, API-doc, and manuscript validation/rendering scripts. |
 | [`docs/`](README.md) | Standard, guides, verification, provenance, API reference, and reading-companion sources. |
 | [`Makefile`](../Makefile) | Local build, testing, checking, and cleanup commands. |

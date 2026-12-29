@@ -62,9 +62,8 @@ The Markdown renderer and the test suite do not require PDF fonts.
 
 ## Versioning and releases
 
-The repository uses Semantic Versioning for the software package (CalVer
-`YYYY.MM.DD[.N]` is also accepted by the checker). Current package version:
-`0.1.0`. The published Zenodo edition *Synthesis of Agent and Niche* v2
+The software package uses calendar versioning (`YYYY.MM.DD[.N]`). The
+development version is `2026.12.29`. The published Zenodo edition *Synthesis of Agent and Niche* v2
 (2025-10-01, DOI `10.5281/zenodo.17243488`) is a separate published artifact
 recorded under `preferred-citation` in `CITATION.cff`; do not conflate it with
 the repository package version and do not invent DOIs.

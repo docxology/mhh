@@ -2,10 +2,10 @@
 
 ## Scheme
 
-The repository uses Semantic Versioning (`MAJOR.MINOR.PATCH`, optional
-pre-release/build suffix) for the software and documentation package; the
-docxology checker also accepts CalVer (`YYYY.MM.DD[.N]`). Current package
-version: **`0.1.0`**.
+The software and documentation package uses calendar versions
+(`YYYY.MM.DD[.N]`). The development version is `2026.12.29`.
+The previous package version `0.1.0` was dated `2026-12-26`.
+Leave the top-level `date-released` unset until publication.
 
 The published Zenodo edition *Synthesis of Agent and Niche* v2 (2025-10-01,
 DOI `10.5281/zenodo.17243488`) is a separate published artifact. It is
@@ -20,8 +20,10 @@ not minted or changed any Zenodo DOI for package `0.1.0`.
 | `pyproject.toml` | `[project].version` |
 | `src/san/__init__.py` | `__version__` |
 | `CITATION.cff` | top-level `version:` (package version; `preferred-citation.version` is the Zenodo edition) |
-| `CHANGELOG.md` | newest released `## [0.1.0] - 2026-12-26` heading |
+| `CHANGELOG.md` | first version heading `## [2026.12.29] (planned)` |
 | `docs/manuscript/config.yaml` | `paper.version` (reading companion) |
+| `codemeta.json` | `version` |
+| `compliance_profile.yaml` | `versioning.package_version` |
 
 Check consistency:
 
@@ -29,7 +31,7 @@ Check consistency:
 uv run --no-sync python scripts/check_versioning.py --root .
 ```
 
-The script checks SemVer shape and agreement across `pyproject.toml`,
+The script checks version syntax and agreement across `pyproject.toml`,
 `src/*/__init__.py`, `CITATION.cff` top-level version, and the newest
 `CHANGELOG.md` heading. The manuscript `paper.version` is aligned in the same
 release step.
@@ -41,14 +43,14 @@ Follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/):
 ```markdown
 ## [Unreleased]
 
-## [0.2.0] - YYYY-MM-DD
+## [2026.12.29] (planned)
 
 ### Added
 - ...
 ```
 
-Keep the newest released heading equal to the package version; `Unreleased`
-is never treated as a released version. Document the distinction between the
+Keep the first version heading equal to the package version. Replace the
+planned marker with the release date when the release ships. Document the distinction between the
 package version and any published edition when both appear.
 
 ## CITATION.cff
