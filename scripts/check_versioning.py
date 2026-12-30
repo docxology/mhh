@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Check version consistency across pyproject.toml, package __version__, CITATION.cff and CHANGELOG.md."""
 from __future__ import annotations
-import re, sys, tomllib
+import argparse
+import re
+import tomllib
 from pathlib import Path
 
 VERSION_PATTERN = re.compile(r"^(?:\d{4}\.\d{1,2}\.\d{1,2}(?:\.\d+)?|\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)$")
 
 def main() -> int:
-    root = Path(".").resolve()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path("."), help="project root to check")
+    root = parser.parse_args().root.resolve()
     ok = True
     version = None
     pp = root / "pyproject.toml"
