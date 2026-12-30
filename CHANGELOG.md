@@ -12,6 +12,10 @@ did not create or modify any DOI, deposited file, or Zenodo record.
 
 ## [Unreleased]
 
+### Fixed
+
+- Honor the documented `--root` argument in the version consistency checker.
+
 ## [2026.12.29] (planned)
 
 ### Changed

@@ -40,6 +40,8 @@ regenerable.
   fallback branches).
 - `make render-md`: writes `build/san_complete.md` with all ten numbered pairs.
 - `check_versioning.py` exits with status `0` and prints one line per check.
+  From outside the checkout, pass `--root /path/to/mhh` to select the project.
+  Without `--root`, the checker uses the current working directory.
 
   ```text
   PASS pyproject version: 2026.12.29
