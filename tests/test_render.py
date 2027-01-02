@@ -129,6 +129,29 @@ class RenderTests(unittest.TestCase):
         self.assertIn("## 10: Chorus", output)
         self.assertIn("mhh 10", output)
 
+    def test_cli_names_invalid_utf8_input_and_preserves_output(self):
+        target = self.root / "edition.md"
+        target.write_bytes(b"prior edition")
+        sources = (
+            self.root / "config.yaml",
+            self.root / "san" / "02_voice_of_the_devil.md",
+        )
+        for source in sources:
+            with self.subTest(source=source.name):
+                original = source.read_bytes()
+                source.write_bytes(b"\xff")
+                try:
+                    result = subprocess.run(
+                        [sys.executable, str(SCRIPT), "--project-root", str(self.root),
+                         "--format", "md", "--output", str(target)],
+                        cwd=self.root, capture_output=True, text=True, timeout=30,
+                    )
+                finally:
+                    source.write_bytes(original)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn(f"Invalid UTF-8 in {source}", result.stderr)
+                self.assertEqual(target.read_bytes(), b"prior edition")
+
     def test_default_pdf_path_preserves_retained_edition(self):
         retained = self.root / "san_complete.pdf"
         retained.write_bytes(b"retained")

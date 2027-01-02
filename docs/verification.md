@@ -37,7 +37,8 @@ regenerable.
 
 - `make test` / `make check`: all renderer tests pass (`unittest` discovery,
   including source pairing, CLI, Markdown/HTML output, and PDF resource and
-  fallback branches).
+  fallback branches). Invalid UTF-8 in a renderer input produces an error
+  that names the local file and leaves any previous Markdown output intact.
 - `make render-md`: writes `build/san_complete.md` with all ten numbered pairs.
 - `check_versioning.py` exits with status `0` and prints one line per check.
   From outside the checkout, pass `--root /path/to/mhh` to select the project.

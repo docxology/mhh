@@ -15,6 +15,7 @@ did not create or modify any DOI, deposited file, or Zenodo record.
 ### Fixed
 
 - Honor the documented `--root` argument in the version consistency checker.
+- Name the invalid input file in renderer UTF-8 diagnostics.
 
 ## [2026.12.29] (planned)
 
