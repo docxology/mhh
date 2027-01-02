@@ -64,6 +64,8 @@ class SANRenderer:
             config = yaml.safe_load(config_file.read_text(encoding="utf-8"))
         except FileNotFoundError as error:
             raise ValueError(f"Missing edition configuration: {config_file}") from error
+        except UnicodeDecodeError as error:
+            raise ValueError(f"Invalid UTF-8 in {config_file}: {error}") from error
         except yaml.YAMLError as error:
             raise ValueError(f"Invalid YAML in {config_file}: {error}") from error
         if not isinstance(config, dict):
@@ -108,6 +110,8 @@ class SANRenderer:
             content = source.read_text(encoding="utf-8")
         except FileNotFoundError as error:
             raise ValueError(f"Missing numbered source: {source}") from error
+        except UnicodeDecodeError as error:
+            raise ValueError(f"Invalid UTF-8 in {source}: {error}") from error
         if not content.strip():
             raise ValueError(f"Blank numbered source: {source}")
         return content
